@@ -48,19 +48,25 @@ export function HeaderFrame({ children }) {
   );
 }
 
+// Sliding highlight that glides between nav items (shared layout animation).
+function Pill() {
+  return <motion.span layoutId="navpill" aria-hidden className="absolute inset-0 -z-10 rounded-full bg-navy/[0.07]" transition={{ type: "spring", stiffness: 420, damping: 34 }} />;
+}
+
 export function DesktopNav({ categories, links, solutions }) {
+  const [hover, setHover] = useState(null);
   const [open, setOpen] = useState(null);
   const timer = useRef(null);
   const hold = (k) => { clearTimeout(timer.current); setOpen(k); };
   const release = () => { timer.current = setTimeout(() => setOpen(null), 140); };
-  const item = "relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-navy transition hover:bg-navy/5";
+  const item = "relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-navy";
 
   return (
-    <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex" onClick={(e) => e.target.closest("a") && setOpen(null)} onKeyDown={(e) => e.key === "Escape" && setOpen(null)}>
+    <nav aria-label="Main" onMouseLeave={() => setHover(null)} className="hidden items-center gap-0.5 xl:flex" onClick={(e) => e.target.closest("a") && setOpen(null)} onKeyDown={(e) => e.key === "Escape" && setOpen(null)}>
       {[["shop", "Shop", "/shop"], ["solutions", "Solutions", null]].map(([k, label, href]) => (
-        <div key={k} onMouseEnter={() => hold(k)} onMouseLeave={release} className="relative">
+        <div key={k} onMouseEnter={() => { hold(k); setHover(k); }} onMouseLeave={release} className="relative">
           <button type="button" aria-expanded={open === k} aria-haspopup="true" className={`${item} inline-flex items-center gap-1`} onClick={() => setOpen(open === k ? null : k)} onFocus={() => hold(k)}>
-            {label}<svg viewBox="0 0 12 12" className={`h-3 w-3 transition-transform ${open === k ? "rotate-180" : ""}`} aria-hidden><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+            {hover === k && <Pill />}{label}<svg viewBox="0 0 12 12" className={`h-3 w-3 transition-transform ${open === k ? "rotate-180" : ""}`} aria-hidden><path d="M2 4.5l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
           </button>
           <AnimatePresence>
             {open === k && (
@@ -90,7 +96,7 @@ export function DesktopNav({ categories, links, solutions }) {
           </AnimatePresence>
         </div>
       ))}
-      {links.map((l) => <Link key={l.href} href={l.href} className={item}>{l.label}</Link>)}
+      {links.map((l) => <Link key={l.href} href={l.href} onMouseEnter={() => setHover(l.href)} className={item}>{hover === l.href && <Pill />}{l.label}</Link>)}
     </nav>
   );
 }

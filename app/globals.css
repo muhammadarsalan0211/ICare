@@ -88,11 +88,39 @@ h1, h2, h3, .font-display { font-family: var(--font-sora), var(--font-manrope), 
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 @keyframes ray { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.8; } }
 @keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes rise { 0% { transform: translateY(0) scale(0.6); opacity: 0; } 12% { opacity: 0.9; } 100% { transform: translateY(-26rem) scale(1.1); opacity: 0; } }
+@keyframes glint { 0% { transform: translateX(0) skewX(-20deg); } 38%, 100% { transform: translateX(780px) skewX(-20deg); } }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes flow { to { background-position: 200% 50%; } }
+@keyframes marquee-rev { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes cue { 0%, 100% { transform: translateY(0); opacity: 0.45; } 50% { transform: translateY(0.45rem); opacity: 1; } }
+@keyframes intro-wipe { 0%, 78% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+@keyframes intro-pop { from { opacity: 0; transform: translateY(1rem) scale(0.92); } to { opacity: 1; transform: none; } }
+@keyframes intro-fill { to { transform: scaleX(1); } }
 
 .page-in { animation: page-in 0.6s var(--ease-out) both; }
 .float-y { animation: float-y 6s ease-in-out infinite; }
 .marquee-track { animation: marquee 38s linear infinite; width: max-content; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track-rev { animation: marquee-rev 46s linear infinite; width: max-content; }
+.marquee:hover .marquee-track-rev { animation-play-state: paused; }
+.cue { animation: cue 2s ease-in-out infinite; }
+
+/* Headline gradient that slowly flows. */
+.gradient-flow { background-image: linear-gradient(90deg, #f8cf7a, #f5a712, #c9840a, #f5a712, #f8cf7a); background-size: 200% auto; animation: flow 6s linear infinite; }
+
+/* Cursor-following light inside a card (set by <Spotlight>). */
+.spot { position: relative; }
+.spot::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.3s; background: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 50%), rgb(245 167 18 / 0.16), transparent 62%); }
+.spot:hover::before { opacity: 1; }
+
+/* First-visit intro curtain (see components/Intro.jsx). */
+html[data-intro="skip"] .intro { display: none; }
+.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #060e20; animation: intro-wipe 1.9s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+.intro-glow { position: absolute; inset: 0; background: radial-gradient(34rem 22rem at 50% 50%, rgb(245 167 18 / 0.2), transparent 70%); }
+.intro-card { position: relative; display: flex; flex-direction: column; align-items: center; border-radius: 1.5rem; background: #fff; padding: 1.5rem 2.25rem 1.75rem; animation: intro-pop 0.8s var(--ease-out) both; }
+.intro-bar { margin-top: 1rem; height: 0.1875rem; width: 12rem; overflow: hidden; border-radius: 999px; background: rgb(17 40 76 / 0.12); }
+.intro-bar > span { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; animation: intro-fill 1.2s 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

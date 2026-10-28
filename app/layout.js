@@ -5,6 +5,7 @@ import Header from "@/components/Header.jsx";
 import Footer from "@/components/Footer.jsx";
 import AssistantWidget from "@/components/AssistantWidget.jsx";
 import SmoothScroll from "@/components/SmoothScroll.jsx";
+import Intro from "@/components/Intro.jsx";
 import { COMPANY } from "@/lib/config.js";
 
 const display = Sora({ variable: "--font-sora", subsets: ["latin"], display: "swap", weight: ["500", "600", "700", "800"] });
@@ -21,8 +22,11 @@ export const viewport = { width: "device-width", initialScale: 1, themeColor: "#
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
+        {/* Runs before first paint: skip the intro for repeat visits, reduced motion and automated browsers. */}
+        <script dangerouslySetInnerHTML={{ __html: "try{if(navigator.webdriver||sessionStorage.getItem('icare_intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-intro','skip')}catch(e){}" }} />
+        <Intro />
         <CartProvider>
           <SmoothScroll />
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-accent focus:px-5 focus:py-3 focus:font-semibold">Skip to content</a>

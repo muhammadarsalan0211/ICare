@@ -16,7 +16,7 @@ export default function ProductCard({ p }) {
       </Link>
       <div className="flex flex-1 flex-col p-5">
         <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-accent-700">{p.category_name}</p>
-        <h3 className="mt-1.5 text-[1.02rem] font-semibold leading-snug text-navy"><Link href={`/product/${p.slug}`} className="link-u">{p.name}</Link></h3>
+        <h3 className="mt-1.5 min-h-[2.8rem] text-[1.02rem] font-semibold leading-snug text-navy"><Link href={`/product/${p.slug}`} className="link-u">{p.name}</Link></h3>
         <p className="text-xs text-muted">{p.brand_name}</p>
         <p className="mt-auto pb-4 pt-4 font-display text-xl font-bold text-navy">{money(p.price)}</p>
         <AddButtons product={p} compact />
