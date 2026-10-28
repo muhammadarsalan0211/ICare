@@ -15,7 +15,8 @@ export async function GET() {
     env: { SESSION_SECRET: !!process.env.SESSION_SECRET, ADMIN_EMAIL: !!process.env.ADMIN_EMAIL, ADMIN_PASSWORD: !!process.env.ADMIN_PASSWORD },
   };
   try {
-    const { db, resolveDataDir } = await import("@/lib/db.js");
+    const { db, resolveDataDir, driver } = await import("@/lib/db.js");
+    info.driver = driver;
     info.dataDir = resolveDataDir();
     info.products = db.prepare("SELECT COUNT(*) c FROM products").get().c;
     info.ok = true;
