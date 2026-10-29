@@ -1,0 +1,906 @@
+{
+  "_note": "DEMO DATA: sab kuch fake hai. Taswiren dusri websites ke links hain (sirf test ke liye); launch se pehle apni licensed taswiren lagayen. Keys jo '_' se shuru hon import mein ignore hoti hain.",
+  "projects": [
+    {
+      "slug": "residential-rooftop-installation-karachi",
+      "title": "5 kW: Residential Rooftop Installation",
+      "type": "residential",
+      "city": "Karachi",
+      "capacity_kw": 5,
+      "completed_on": "2025-01",
+      "client": "Private client",
+      "summary": "A 5 kW residential system in Karachi. The household now covers most of its daytime use.",
+      "challenge": "Limited roof area with a water tank shading one corner.",
+      "solution": "Ten panels laid out around the tank on a rail kit with a hybrid inverter.",
+      "results": "The household now covers most of its daytime use.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "5 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "10 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "5kW hybrid"
+        },
+        {
+          "label": "Storage",
+          "value": "Lithium battery"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-5H",
+        "MNT-ROOF",
+        "BAT-5L"
+      ],
+      "cover": "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+      "gallery": [
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+        "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840"
+      ],
+      "image_alt": "Residential Rooftop Installation, Karachi",
+      "testimonial": null,
+      "video_url": "",
+      "featured": true,
+      "demo": true
+    },
+    {
+      "slug": "commercial-building-solar-system-lahore",
+      "title": "10 kW: Commercial Building Solar System",
+      "type": "commercial",
+      "city": "Lahore",
+      "capacity_kw": 10,
+      "completed_on": "2025-06",
+      "client": "Private client",
+      "summary": "A 10 kW commercial system in Lahore. Daytime electricity for common areas is largely supplied by the roof.",
+      "challenge": "Several roof levels and a parapet with weight limits.",
+      "solution": "Tilt frames, a string inverter and monitoring so management can track output.",
+      "results": "Daytime electricity for common areas is largely supplied by the roof.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "10 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "19 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "10kW hybrid"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-10H",
+        "MNT-ROOF"
+      ],
+      "cover": "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+      "gallery": [
+        "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840",
+        "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp"
+      ],
+      "image_alt": "Commercial Building Solar System, Lahore",
+      "testimonial": null,
+      "video_url": "",
+      "featured": true,
+      "demo": true
+    },
+    {
+      "slug": "industrial-solar-installation-islamabad",
+      "title": "15 kW: Industrial Solar Installation",
+      "type": "industrial",
+      "city": "Islamabad",
+      "capacity_kw": 15,
+      "completed_on": "2025-11",
+      "client": "Private client",
+      "summary": "A 15 kW industrial system in Islamabad. A meaningful share of daytime energy now comes from the roof.",
+      "challenge": "A production schedule that allowed only short shutdown windows.",
+      "solution": "Pre-assembled arrays and phased commissioning around the shifts.",
+      "results": "A meaningful share of daytime energy now comes from the roof.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "15 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "28 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "15kW three-phase"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-15T",
+        "MNT-FLAT"
+      ],
+      "cover": "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840",
+      "gallery": [
+        "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp",
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg"
+      ],
+      "image_alt": "Industrial Solar Installation, Islamabad",
+      "testimonial": null,
+      "video_url": "",
+      "featured": true,
+      "demo": true
+    },
+    {
+      "slug": "ground-mounted-solar-farm-hyderabad",
+      "title": "20 kW: Ground-Mounted Solar Farm",
+      "type": "industrial",
+      "city": "Hyderabad",
+      "capacity_kw": 20,
+      "completed_on": "2025-04",
+      "client": "Private client",
+      "summary": "A 20 kW industrial system in Hyderabad. A stable, easy-to-maintain array with clear access lanes.",
+      "challenge": "Uneven ground and long cable runs back to the inverter room.",
+      "solution": "Galvanised ground structures with a surveyed layout and central inverters.",
+      "results": "A stable, easy-to-maintain array with clear access lanes.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "20 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "37 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "15kW three-phase"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-15T",
+        "MNT-FLAT"
+      ],
+      "cover": "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp",
+      "gallery": [
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1"
+      ],
+      "image_alt": "Ground-Mounted Solar Farm, Hyderabad",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "hybrid-home-solar-system-faisalabad",
+      "title": "25 kW: Hybrid Home Solar System",
+      "type": "residential",
+      "city": "Faisalabad",
+      "capacity_kw": 25,
+      "completed_on": "2025-09",
+      "client": "Private client",
+      "summary": "A 25 kW residential system in Faisalabad. Essential circuits stay on through outages.",
+      "challenge": "A large home with a high evening load.",
+      "solution": "A three-phase hybrid inverter and lithium storage sized to the evening peak.",
+      "results": "Essential circuits stay on through outages.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "25 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "46 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "50kW commercial"
+        },
+        {
+          "label": "Storage",
+          "value": "Lithium battery"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-15T",
+        "MNT-FLAT",
+        "BAT-5L"
+      ],
+      "cover": "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+      "gallery": [
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+        "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840"
+      ],
+      "image_alt": "Hybrid Home Solar System, Faisalabad",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "off-grid-farm-solar-system-karachi",
+      "title": "50 kW: Off-Grid Farm Solar System",
+      "type": "industrial",
+      "city": "Karachi",
+      "capacity_kw": 50,
+      "completed_on": "2025-02",
+      "client": "Private client",
+      "summary": "A 50 kW industrial system in Karachi. Pumps and cold rooms run without depending on the grid.",
+      "challenge": "No reliable grid supply at the farm.",
+      "solution": "A battery-backed off-grid system with a generator input for cloudy spells.",
+      "results": "Pumps and cold rooms run without depending on the grid.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "50 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "91 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "50kW commercial"
+        }
+      ],
+      "products_used": [
+        "PNL-700T",
+        "INV-50C",
+        "MNT-FLAT"
+      ],
+      "cover": "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+      "gallery": [
+        "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840",
+        "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp"
+      ],
+      "image_alt": "Off-Grid Farm Solar System, Karachi",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "school-solar-installation-lahore",
+      "title": "5 kW: School Solar Installation",
+      "type": "commercial",
+      "city": "Lahore",
+      "capacity_kw": 5,
+      "completed_on": "2025-07",
+      "client": "Private client",
+      "summary": "A 5 kW commercial system in Lahore. Classrooms run on solar during the day.",
+      "challenge": "Installation had to fit around the school term.",
+      "solution": "Staged work over weekends with a simple monitoring display.",
+      "results": "Classrooms run on solar during the day.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "5 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "10 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "5kW hybrid"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-5H",
+        "MNT-ROOF"
+      ],
+      "cover": "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840",
+      "gallery": [
+        "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp",
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg"
+      ],
+      "image_alt": "School Solar Installation, Lahore",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "hospital-backup-solar-system-islamabad",
+      "title": "10 kW: Hospital Backup Solar System",
+      "type": "commercial",
+      "city": "Islamabad",
+      "capacity_kw": 10,
+      "completed_on": "2026-12",
+      "client": "Private client",
+      "summary": "A 10 kW commercial system in Islamabad. Essential equipment stays powered through outages.",
+      "challenge": "Critical loads had to stay on without a break in supply.",
+      "solution": "A hybrid system with lithium storage and a separate critical-load circuit.",
+      "results": "Essential equipment stays powered through outages.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "10 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "19 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "10kW hybrid"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-10H",
+        "MNT-ROOF"
+      ],
+      "cover": "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp",
+      "gallery": [
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1"
+      ],
+      "image_alt": "Hospital Backup Solar System, Islamabad",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "warehouse-rooftop-solar-hyderabad",
+      "title": "15 kW: Warehouse Rooftop Solar",
+      "type": "industrial",
+      "city": "Hyderabad",
+      "capacity_kw": 15,
+      "completed_on": "2026-05",
+      "client": "Private client",
+      "summary": "A 15 kW industrial system in Hyderabad. Lighting and cooling loads are offset during working hours.",
+      "challenge": "A wide flat roof with skylights to design around.",
+      "solution": "Flat-roof tilt kits laid out between skylights with string inverters.",
+      "results": "Lighting and cooling loads are offset during working hours.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "15 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "28 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "15kW three-phase"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-15T",
+        "MNT-FLAT"
+      ],
+      "cover": "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+      "gallery": [
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+        "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840"
+      ],
+      "image_alt": "Warehouse Rooftop Solar, Hyderabad",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "factory-solar-power-project-faisalabad",
+      "title": "20 kW: Factory Solar Power Project",
+      "type": "industrial",
+      "city": "Faisalabad",
+      "capacity_kw": 20,
+      "completed_on": "2026-10",
+      "client": "Private client",
+      "summary": "A 20 kW industrial system in Faisalabad. The factory draws less from the grid during production hours.",
+      "challenge": "Heavy daytime machine load and tight commissioning windows.",
+      "solution": "Large-format panels, commercial inverters and a structured handover.",
+      "results": "The factory draws less from the grid during production hours.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "20 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "37 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "15kW three-phase"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-15T",
+        "MNT-FLAT"
+      ],
+      "cover": "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+      "gallery": [
+        "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840",
+        "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp"
+      ],
+      "image_alt": "Factory Solar Power Project, Faisalabad",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "agricultural-solar-irrigation-karachi",
+      "title": "25 kW: Agricultural Solar Irrigation",
+      "type": "industrial",
+      "city": "Karachi",
+      "capacity_kw": 25,
+      "completed_on": "2026-03",
+      "client": "Private client",
+      "summary": "A 25 kW industrial system in Karachi. Pumping hours no longer depend on the utility.",
+      "challenge": "Irrigation pumps needed power through the dry season.",
+      "solution": "A direct-drive pumping array with protection against dust and storms.",
+      "results": "Pumping hours no longer depend on the utility.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "25 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "46 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "50kW commercial"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-15T",
+        "MNT-FLAT"
+      ],
+      "cover": "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840",
+      "gallery": [
+        "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp",
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg"
+      ],
+      "image_alt": "Agricultural Solar Irrigation, Karachi",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "apartment-solar-installation-lahore",
+      "title": "50 kW: Apartment Solar Installation",
+      "type": "residential",
+      "city": "Lahore",
+      "capacity_kw": 50,
+      "completed_on": "2026-08",
+      "client": "Private client",
+      "summary": "A 50 kW residential system in Lahore. Common-area bills are reduced for all residents.",
+      "challenge": "A shared roof serving many households.",
+      "solution": "A common array feeding shared services with metered reporting.",
+      "results": "Common-area bills are reduced for all residents.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "50 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "91 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "50kW commercial"
+        },
+        {
+          "label": "Storage",
+          "value": "Lithium battery"
+        }
+      ],
+      "products_used": [
+        "PNL-700T",
+        "INV-50C",
+        "MNT-FLAT"
+      ],
+      "cover": "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp",
+      "gallery": [
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1"
+      ],
+      "image_alt": "Apartment Solar Installation, Lahore",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "office-building-solar-project-islamabad",
+      "title": "5 kW: Office Building Solar Project",
+      "type": "commercial",
+      "city": "Islamabad",
+      "capacity_kw": 5,
+      "completed_on": "2026-01",
+      "client": "Private client",
+      "summary": "A 5 kW commercial system in Islamabad. Daytime office load is partly met by the array.",
+      "challenge": "Rooftop access limited to certain hours.",
+      "solution": "Compact frames and a single inverter installed over two visits.",
+      "results": "Daytime office load is partly met by the array.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "5 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "10 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "5kW hybrid"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-5H",
+        "MNT-ROOF"
+      ],
+      "cover": "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+      "gallery": [
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+        "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840"
+      ],
+      "image_alt": "Office Building Solar Project, Islamabad",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "retail-store-solar-system-hyderabad",
+      "title": "10 kW: Retail Store Solar System",
+      "type": "commercial",
+      "city": "Hyderabad",
+      "capacity_kw": 10,
+      "completed_on": "2026-06",
+      "client": "Private client",
+      "summary": "A 10 kW commercial system in Hyderabad. Refrigeration and lighting costs are reduced.",
+      "challenge": "A store that could not close during installation.",
+      "solution": "Out-of-hours cabling and a day-time array install with minimal disruption.",
+      "results": "Refrigeration and lighting costs are reduced.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "10 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "19 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "10kW hybrid"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-10H",
+        "MNT-ROOF"
+      ],
+      "cover": "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+      "gallery": [
+        "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840",
+        "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp"
+      ],
+      "image_alt": "Retail Store Solar System, Hyderabad",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "community-solar-project-faisalabad",
+      "title": "15 kW: Community Solar Project",
+      "type": "commercial",
+      "city": "Faisalabad",
+      "capacity_kw": 15,
+      "completed_on": "2026-11",
+      "client": "Private client",
+      "summary": "A 15 kW commercial system in Faisalabad. The hall's daytime use is covered by solar.",
+      "challenge": "A community hall with a mixed roof.",
+      "solution": "Two roof sections wired into one inverter with clear labelling.",
+      "results": "The hall's daytime use is covered by solar.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "15 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "28 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "15kW three-phase"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-15T",
+        "MNT-FLAT"
+      ],
+      "cover": "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840",
+      "gallery": [
+        "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp",
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg"
+      ],
+      "image_alt": "Community Solar Project, Faisalabad",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "villa-solar-installation-karachi",
+      "title": "20 kW: Villa Solar Installation",
+      "type": "residential",
+      "city": "Karachi",
+      "capacity_kw": 20,
+      "completed_on": "2026-04",
+      "client": "Private client",
+      "summary": "A 20 kW residential system in Karachi. Most daytime loads run from solar and backup covers outages.",
+      "challenge": "Large villa, split roof, partial afternoon shade.",
+      "solution": "Half-cut panels, a hybrid inverter and a lithium battery bank.",
+      "results": "Most daytime loads run from solar and backup covers outages.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "20 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "37 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "15kW three-phase"
+        },
+        {
+          "label": "Storage",
+          "value": "Lithium battery"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-15T",
+        "MNT-FLAT",
+        "BAT-5L"
+      ],
+      "cover": "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp",
+      "gallery": [
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1"
+      ],
+      "image_alt": "Villa Solar Installation, Karachi",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "workshop-solar-power-system-lahore",
+      "title": "25 kW: Workshop Solar Power System",
+      "type": "commercial",
+      "city": "Lahore",
+      "capacity_kw": 25,
+      "completed_on": "2026-09",
+      "client": "Private client",
+      "summary": "A 25 kW commercial system in Lahore. The workshop runs its daytime machinery from the array.",
+      "challenge": "Welding and motor loads with sharp start-up peaks.",
+      "solution": "A three-phase inverter sized for peaks with surge protection.",
+      "results": "The workshop runs its daytime machinery from the array.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "25 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "46 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "50kW commercial"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-15T",
+        "MNT-FLAT"
+      ],
+      "cover": "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+      "gallery": [
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+        "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840"
+      ],
+      "image_alt": "Workshop Solar Power System, Lahore",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "cold-storage-solar-project-islamabad",
+      "title": "50 kW: Cold Storage Solar Project",
+      "type": "industrial",
+      "city": "Islamabad",
+      "capacity_kw": 50,
+      "completed_on": "2026-02",
+      "client": "Private client",
+      "summary": "A 50 kW industrial system in Islamabad. Grid consumption during the day is reduced.",
+      "challenge": "Refrigeration runs around the clock.",
+      "solution": "A large array with storage to ease the night-time draw.",
+      "results": "Grid consumption during the day is reduced.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "50 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "91 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "50kW commercial"
+        }
+      ],
+      "products_used": [
+        "PNL-700T",
+        "INV-50C",
+        "MNT-FLAT"
+      ],
+      "cover": "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+      "gallery": [
+        "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840",
+        "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp"
+      ],
+      "image_alt": "Cold Storage Solar Project, Islamabad",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "educational-campus-solar-hyderabad",
+      "title": "5 kW: Educational Campus Solar",
+      "type": "commercial",
+      "city": "Hyderabad",
+      "capacity_kw": 5,
+      "completed_on": "2026-07",
+      "client": "Private client",
+      "summary": "A 5 kW commercial system in Hyderabad. Each block shows its own production.",
+      "challenge": "Several small buildings across one campus.",
+      "solution": "Small arrays per block tied to a common monitoring view.",
+      "results": "Each block shows its own production.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "5 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "10 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "5kW hybrid"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-5H",
+        "MNT-ROOF"
+      ],
+      "cover": "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840",
+      "gallery": [
+        "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp",
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg"
+      ],
+      "image_alt": "Educational Campus Solar, Hyderabad",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "small-business-solar-installation-faisalabad",
+      "title": "10 kW: Small Business Solar Installation",
+      "type": "commercial",
+      "city": "Faisalabad",
+      "capacity_kw": 10,
+      "completed_on": "2026-12",
+      "client": "Private client",
+      "summary": "A 10 kW commercial system in Faisalabad. Daytime bills drop and lights stay on in outages.",
+      "challenge": "A small shop with a single-phase supply.",
+      "solution": "A single-phase hybrid system with simple monitoring.",
+      "results": "Daytime bills drop and lights stay on in outages.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "10 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "19 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "10kW hybrid"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-10H",
+        "MNT-ROOF"
+      ],
+      "cover": "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp",
+      "gallery": [
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1"
+      ],
+      "image_alt": "Small Business Solar Installation, Faisalabad",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    },
+    {
+      "slug": "large-rooftop-solar-array-karachi",
+      "title": "15 kW: Large Rooftop Solar Array",
+      "type": "commercial",
+      "city": "Karachi",
+      "capacity_kw": 15,
+      "completed_on": "2026-05",
+      "client": "Private client",
+      "summary": "A 15 kW commercial system in Karachi. A clean, serviceable array with clear walkways.",
+      "challenge": "A large roof with obstacles and vents.",
+      "solution": "A surveyed layout around vents with string inverters.",
+      "results": "A clean, serviceable array with clear walkways.",
+      "highlights": [
+        {
+          "label": "System size",
+          "value": "15 kW"
+        },
+        {
+          "label": "Panels",
+          "value": "28 x 550W"
+        },
+        {
+          "label": "Inverter",
+          "value": "15kW three-phase"
+        }
+      ],
+      "products_used": [
+        "PNL-550M",
+        "INV-15T",
+        "MNT-FLAT"
+      ],
+      "cover": "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+      "gallery": [
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+        "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840"
+      ],
+      "image_alt": "Large Rooftop Solar Array, Karachi",
+      "testimonial": null,
+      "video_url": "",
+      "featured": false,
+      "demo": true
+    }
+  ]
+}

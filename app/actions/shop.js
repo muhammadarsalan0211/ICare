@@ -1,17 +1,17 @@
 "use server";
 import { db, audit } from "@/lib/db.js";
 import { getUser, rateLimit } from "@/lib/auth.js";
-import { getProductsByIds } from "@/lib/catalog.js";
+import { getProductsByIds, reserveStock, releaseStock } from "@/lib/catalog.js";
 import { computeTotals, makeRef } from "@/lib/pricing.js";
 import { PAYMENT_METHODS, RULES } from "@/lib/config.js";
 import { clean, isEmail, isPhone, cleanLines } from "@/lib/validate.js";
 
-// Public display data only; never trusted for pricing at checkout.
+// Public display data only; never trusted for pricing at checkout. `ids` are product SKUs.
 export async function lookupProducts(ids) {
   const list = cleanLines((ids || []).map((id) => ({ id, qty: 1 }))).map((l) => l.id);
-  return getProductsByIds(list).map((p) => ({
+  return (await getProductsByIds(list)).map((p) => ({
     id: p.id, slug: p.slug, name: p.name, sku: p.sku, price: p.price, quote_only: !!p.quote_only,
-    stock: p.stock, category_slug: p.category_slug, brand_name: p.brand_name,
+    stock: p.stock, category_slug: p.category_slug, brand_name: p.brand_name, image: p.images?.[0] || null,
   }));
 }
 
@@ -36,7 +36,7 @@ export async function placeOrder({ items, customer, payment, idem }) {
 
   const lines = cleanLines(items);
   if (!lines.length) return { error: "Your cart is empty." };
-  const products = new Map(getProductsByIds(lines.map((l) => l.id)).map((p) => [p.id, p]));
+  const products = new Map((await getProductsByIds(lines.map((l) => l.id))).map((p) => [p.id, p]));
   const priced = [];
   for (const l of lines) {
     const p = products.get(l.id);
@@ -48,20 +48,19 @@ export async function placeOrder({ items, customer, payment, idem }) {
   const totals = computeTotals(priced);
   const ref = makeRef("ORD");
 
+  // Stock lives in MongoDB, orders in SQLite: reserve stock atomically first, undo it if the order cannot be saved.
+  const reserved = await reserveStock(priced.map(({ p, qty }) => ({ id: p.id, qty })));
+  if (!reserved.ok) return { error: `"${products.get(reserved.failed)?.name || "An item"}" just went out of stock. Please review your cart.` };
   try {
     db.transaction(() => {
-      for (const { p, qty } of priced) {
-        const r = db.prepare("UPDATE products SET stock=stock-? WHERE id=? AND stock>=?").run(qty, p.id, qty);
-        if (r.changes !== 1) throw new Error(`STOCK:${p.name}`);
-      }
       const o = db.prepare(`INSERT INTO orders (ref,user_id,idem_key,name,email,phone,address,city,payment_method,subtotal,shipping,tax,total)
         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`)
         .run(ref, user?.id ?? null, key, f.name, f.email, f.phone, f.address, f.city, payment, totals.subtotal, totals.shipping, totals.tax, totals.total);
       const ins = db.prepare("INSERT INTO order_items (order_id,product_id,sku,name,unit_price,qty) VALUES (?,?,?,?,?,?)");
-      for (const { p, qty, unit_price } of priced) ins.run(o.lastInsertRowid, p.id, p.sku, p.name, unit_price, qty);
+      for (const { p, qty, unit_price } of priced) ins.run(o.lastInsertRowid, null, p.sku, p.name, unit_price, qty);
     })();
   } catch (e) {
-    if (String(e.message).startsWith("STOCK:")) return { error: `"${e.message.slice(6)}" just went out of stock. Please review your cart.` };
+    await releaseStock(priced.map(({ p, qty }) => ({ id: p.id, qty })));
     throw e;
   }
   audit(user?.id, "order.placed", ref);
@@ -82,7 +81,7 @@ export async function submitQuote({ items, details }) {
   if (!rateLimit(`quote:${d.email}`, 5, 60_000)) return { error: "Too many requests. Please wait a minute." };
 
   const user = await getUser();
-  const products = new Map(getProductsByIds(lines.map((l) => l.id)).map((p) => [p.id, p]));
+  const products = new Map((await getProductsByIds(lines.map((l) => l.id))).map((p) => [p.id, p]));
   const ref = makeRef("QUO");
   db.transaction(() => {
     const q = db.prepare(`INSERT INTO quotes (ref,user_id,name,email,phone,company,customer_type,project,tax_rate)
@@ -90,7 +89,7 @@ export async function submitQuote({ items, details }) {
     const ins = db.prepare("INSERT INTO quote_items (quote_id,product_id,sku,name,qty,unit_price) VALUES (?,?,?,?,?,?)");
     for (const l of lines) {
       const p = products.get(l.id);
-      if (p) ins.run(q.lastInsertRowid, p.id, p.sku, p.name, l.qty, p.quote_only ? null : p.price);
+      if (p) ins.run(q.lastInsertRowid, null, p.sku, p.name, l.qty, p.quote_only ? null : p.price);
     }
   })();
   audit(user?.id, "quote.requested", ref);

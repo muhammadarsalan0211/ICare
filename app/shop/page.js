@@ -12,11 +12,11 @@ export default async function Shop({ searchParams }) {
   const get = (k) => (Array.isArray(sp[k]) ? sp[k][0] : sp[k]) || "";
   if (get("category") === "solar-packages") redirect("/packages");
   const page = Math.max(1, parseInt(get("page")) || 1);
-  const { items, total, pages } = searchProducts({
+  const { items, total, pages } = await searchProducts({
     q: get("q"), category: get("category"), brand: get("brand"), min: get("min"), max: get("max"),
     inStock: get("stock") === "1", sort: get("sort") || "newest", page,
   });
-  const cats = getShopCategories(), brands = getBrands();
+  const [cats, brands] = await Promise.all([getShopCategories(), getBrands()]);
   const qs = (over) => {
     const p = new URLSearchParams();
     for (const k of ["q", "category", "brand", "min", "max", "stock", "sort"]) if (get(k)) p.set(k, get(k));

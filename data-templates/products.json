@@ -1,0 +1,1032 @@
+{
+  "_note": "DEMO DATA: sab kuch fake hai. Taswiren dusri websites ke links hain (sirf test ke liye); launch se pehle apni licensed taswiren lagayen. Keys jo '_' se shuru hon import mein ignore hoti hain.",
+  "products": [
+    {
+      "quote_only": false,
+      "featured": true,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "550w",
+        "monocrystalline",
+        "solar",
+        "panel"
+      ],
+      "seo_title": "550W Monocrystalline Solar Panel",
+      "seo_description": "High-efficiency half-cut mono PERC module suited to residential and commercial rooftops.",
+      "sku": "PNL-550M",
+      "name": "550W Monocrystalline Solar Panel",
+      "category": "solar-panels",
+      "brand": "demo-solar",
+      "description": "High-efficiency half-cut mono PERC module suited to residential and commercial rooftops.",
+      "price": 24500,
+      "stock": 240,
+      "warranty": "12-year product, 25-year performance",
+      "specs": {
+        "Rated power": "550 W",
+        "Cells": "144 half-cut mono",
+        "Efficiency": "21.3 %",
+        "Dimensions": "2278 x 1134 x 35 mm",
+        "Weight": "28.5 kg",
+        "Type": "Monocrystalline PERC"
+      },
+      "highlights": [
+        "Half-cut cells for better shade tolerance",
+        "Anodised aluminium frame",
+        "Tempered anti-reflective glass"
+      ],
+      "images": [
+        "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840",
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1"
+      ],
+      "image_alt": "550W monocrystalline solar panel"
+    },
+    {
+      "quote_only": false,
+      "featured": true,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "600w",
+        "bifacial",
+        "dualglass",
+        "panel"
+      ],
+      "seo_title": "600W Bifacial Dual-Glass Panel",
+      "seo_description": "Bifacial dual-glass module for ground-mount and commercial installations.",
+      "sku": "PNL-600B",
+      "name": "600W Bifacial Dual-Glass Panel",
+      "category": "solar-panels",
+      "brand": "demo-solar",
+      "description": "Bifacial dual-glass module for ground-mount and commercial installations.",
+      "price": 28900,
+      "stock": 120,
+      "warranty": "12-year product, 30-year performance",
+      "specs": {
+        "Rated power": "600 W",
+        "Type": "Bifacial dual glass",
+        "Cells": "156 half-cut N-type",
+        "Efficiency": "22.0 %",
+        "Dimensions": "2384 x 1134 x 35 mm",
+        "Weight": "32.5 kg"
+      },
+      "highlights": [
+        "Generates from both faces",
+        "Dual-glass construction for durability",
+        "Suited to light-coloured or reflective ground"
+      ],
+      "images": [
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg"
+      ],
+      "image_alt": "600W bifacial dual-glass panel"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "450w",
+        "monocrystalline",
+        "solar",
+        "panel"
+      ],
+      "seo_title": "450W Monocrystalline Solar Panel",
+      "seo_description": "Compact module for space-constrained rooftops.",
+      "sku": "PNL-450M",
+      "name": "450W Monocrystalline Solar Panel",
+      "category": "solar-panels",
+      "brand": "icare",
+      "description": "Compact module for space-constrained rooftops.",
+      "price": 19800,
+      "stock": 300,
+      "warranty": "10-year product, 25-year performance",
+      "specs": {
+        "Rated power": "450 W",
+        "Cells": "108 half-cut mono",
+        "Efficiency": "20.8 %",
+        "Dimensions": "1909 x 1134 x 30 mm",
+        "Weight": "24 kg",
+        "Type": "Monocrystalline"
+      },
+      "highlights": [
+        "Smaller footprint",
+        "Easy to handle on small roofs"
+      ],
+      "images": [
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+        "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840"
+      ],
+      "image_alt": "450W monocrystalline solar panel"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "410w",
+        "compact",
+        "monocrystalline",
+        "panel"
+      ],
+      "seo_title": "410W Compact Monocrystalline Panel",
+      "seo_description": "Lightweight 410W module for tight roof layouts and balcony-style arrays.",
+      "sku": "PNL-410R",
+      "name": "410W Compact Monocrystalline Panel",
+      "category": "solar-panels",
+      "brand": "icare",
+      "description": "Lightweight 410W module for tight roof layouts and balcony-style arrays.",
+      "price": 17200,
+      "stock": 180,
+      "warranty": "10-year product, 25-year performance",
+      "specs": {
+        "Rated power": "410 W",
+        "Cells": "108 half-cut mono",
+        "Efficiency": "20.6 %",
+        "Dimensions": "1722 x 1134 x 30 mm",
+        "Weight": "21.5 kg",
+        "Type": "Monocrystalline"
+      },
+      "highlights": [
+        "Lightweight frame",
+        "Fits narrow roof sections"
+      ],
+      "images": [
+        "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840",
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1"
+      ],
+      "image_alt": "410W compact solar panel"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "700w",
+        "topcon",
+        "bifacial",
+        "panel"
+      ],
+      "seo_title": "700W TOPCon Bifacial Panel",
+      "seo_description": "Large-format TOPCon bifacial panel for utility and industrial arrays.",
+      "sku": "PNL-700T",
+      "name": "700W TOPCon Bifacial Panel",
+      "category": "solar-panels",
+      "brand": "demo-solar",
+      "description": "Large-format TOPCon bifacial panel for utility and industrial arrays.",
+      "price": 36500,
+      "stock": 60,
+      "warranty": "15-year product, 30-year performance",
+      "specs": {
+        "Rated power": "700 W",
+        "Type": "TOPCon bifacial",
+        "Cells": "132 half-cut N-type",
+        "Efficiency": "22.5 %",
+        "Dimensions": "2384 x 1303 x 33 mm",
+        "Weight": "38 kg"
+      },
+      "highlights": [
+        "High power per panel reduces mounting cost",
+        "Bifacial gain on ground-mount systems"
+      ],
+      "images": [
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg"
+      ],
+      "image_alt": "700W TOPCon bifacial panel"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "3kw",
+        "ongrid",
+        "string",
+        "inverter"
+      ],
+      "seo_title": "3kW On-Grid String Inverter",
+      "seo_description": "Grid-tied string inverter for net-metering systems.",
+      "sku": "INV-3G",
+      "name": "3kW On-Grid String Inverter",
+      "category": "inverters",
+      "brand": "icare",
+      "description": "Grid-tied string inverter for net-metering systems.",
+      "price": 98000,
+      "stock": 55,
+      "warranty": "5 years",
+      "specs": {
+        "Rated output": "3 kW",
+        "Type": "On-grid",
+        "Phase": "Single",
+        "MPPT inputs": "2",
+        "Efficiency": "97.6 %"
+      },
+      "highlights": [
+        "Two MPPT inputs",
+        "Wi-Fi monitoring ready"
+      ],
+      "images": [
+        "https://www.anern.com/uploads/image/20260410/1.png",
+        "https://solarstepza.co.za/cdn/shop/files/5.5KVA_5500W48VMPPT100AECCOPureSineWaveHybridInverter_PARALLEL_5.12kWhEccoLithiumBattery48V_fb8f30b2-5172-4f0d-8274-7b0f2058c2d6.png?v=1717754815"
+      ],
+      "image_alt": "3kW on-grid inverter"
+    },
+    {
+      "quote_only": false,
+      "featured": true,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "5kw",
+        "hybrid",
+        "inverter"
+      ],
+      "seo_title": "5kW Hybrid Inverter",
+      "seo_description": "Single-phase hybrid inverter with battery support and grid-tie operation.",
+      "sku": "INV-5H",
+      "name": "5kW Hybrid Inverter",
+      "category": "inverters",
+      "brand": "demo-volt",
+      "description": "Single-phase hybrid inverter with battery support and grid-tie operation.",
+      "price": 215000,
+      "stock": 40,
+      "warranty": "5 years",
+      "specs": {
+        "Rated output": "5 kW",
+        "Type": "Hybrid (grid + battery)",
+        "Phase": "Single",
+        "MPPT inputs": "2",
+        "Battery voltage": "48 V",
+        "Efficiency": "97.8 %"
+      },
+      "highlights": [
+        "Works with lithium and lead-acid batteries",
+        "Automatic switch-over during outages",
+        "Wi-Fi monitoring ready"
+      ],
+      "images": [
+        "https://solarstepza.co.za/cdn/shop/files/5.5KVA_5500W48VMPPT100AECCOPureSineWaveHybridInverter_PARALLEL_5.12kWhEccoLithiumBattery48V_fb8f30b2-5172-4f0d-8274-7b0f2058c2d6.png?v=1717754815",
+        "https://svitlobud.com.ua/content/images/5/1200x1200l80mc0/98456519522835.jpg"
+      ],
+      "image_alt": "5kW hybrid inverter"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "6kw",
+        "offgrid",
+        "inverter"
+      ],
+      "seo_title": "6kW Off-Grid Inverter",
+      "seo_description": "Off-grid inverter-charger for homes and sites without a reliable grid connection.",
+      "sku": "INV-6O",
+      "name": "6kW Off-Grid Inverter",
+      "category": "inverters",
+      "brand": "demo-volt",
+      "description": "Off-grid inverter-charger for homes and sites without a reliable grid connection.",
+      "price": 165000,
+      "stock": 22,
+      "warranty": "3 years",
+      "specs": {
+        "Rated output": "6 kW",
+        "Type": "Off-grid",
+        "Phase": "Single",
+        "MPPT inputs": "1",
+        "Battery voltage": "48 V"
+      },
+      "highlights": [
+        "Built-in solar charge controller",
+        "Generator input"
+      ],
+      "images": [
+        "https://svitlobud.com.ua/content/images/5/1200x1200l80mc0/98456519522835.jpg",
+        "https://www.anern.com/uploads/image/20260410/1.png"
+      ],
+      "image_alt": "6kW off-grid inverter"
+    },
+    {
+      "quote_only": false,
+      "featured": true,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "10kw",
+        "threephase",
+        "hybrid",
+        "inverter"
+      ],
+      "seo_title": "10kW Three-Phase Hybrid Inverter",
+      "seo_description": "Three-phase hybrid inverter for larger homes and small businesses.",
+      "sku": "INV-10H",
+      "name": "10kW Three-Phase Hybrid Inverter",
+      "category": "inverters",
+      "brand": "demo-volt",
+      "description": "Three-phase hybrid inverter for larger homes and small businesses.",
+      "price": 395000,
+      "stock": 18,
+      "warranty": "5 years",
+      "specs": {
+        "Rated output": "10 kW",
+        "Type": "Hybrid (grid + battery)",
+        "Phase": "Three-phase",
+        "MPPT inputs": "2",
+        "Battery voltage": "48 V",
+        "Efficiency": "98.0 %"
+      },
+      "highlights": [
+        "Three-phase output",
+        "Parallel operation for larger systems"
+      ],
+      "images": [
+        "https://www.anern.com/uploads/image/20260410/1.png",
+        "https://solarstepza.co.za/cdn/shop/files/5.5KVA_5500W48VMPPT100AECCOPureSineWaveHybridInverter_PARALLEL_5.12kWhEccoLithiumBattery48V_fb8f30b2-5172-4f0d-8274-7b0f2058c2d6.png?v=1717754815"
+      ],
+      "image_alt": "10kW three-phase hybrid inverter"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "15kw",
+        "threephase",
+        "ongrid",
+        "inverter"
+      ],
+      "seo_title": "15kW Three-Phase On-Grid Inverter",
+      "seo_description": "Three-phase string inverter for commercial rooftops.",
+      "sku": "INV-15T",
+      "name": "15kW Three-Phase On-Grid Inverter",
+      "category": "inverters",
+      "brand": "icare",
+      "description": "Three-phase string inverter for commercial rooftops.",
+      "price": 520000,
+      "stock": 9,
+      "warranty": "5 years",
+      "specs": {
+        "Rated output": "15 kW",
+        "Type": "On-grid",
+        "Phase": "Three-phase",
+        "MPPT inputs": "2",
+        "Efficiency": "98.2 %"
+      },
+      "highlights": [
+        "Two MPPT inputs",
+        "Remote monitoring"
+      ],
+      "images": [
+        "https://solarstepza.co.za/cdn/shop/files/5.5KVA_5500W48VMPPT100AECCOPureSineWaveHybridInverter_PARALLEL_5.12kWhEccoLithiumBattery48V_fb8f30b2-5172-4f0d-8274-7b0f2058c2d6.png?v=1717754815",
+        "https://svitlobud.com.ua/content/images/5/1200x1200l80mc0/98456519522835.jpg"
+      ],
+      "image_alt": "15kW on-grid inverter"
+    },
+    {
+      "quote_only": true,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "50kw",
+        "commercial",
+        "string",
+        "inverter"
+      ],
+      "seo_title": "50kW Commercial String Inverter",
+      "seo_description": "Commercial string inverter. Pricing by quotation.",
+      "sku": "INV-50C",
+      "name": "50kW Commercial String Inverter",
+      "category": "inverters",
+      "brand": "demo-volt",
+      "description": "Commercial string inverter. Pricing by quotation.",
+      "price": null,
+      "stock": 6,
+      "warranty": "5 years",
+      "specs": {
+        "Rated output": "50 kW",
+        "Phase": "Three-phase",
+        "Type": "On-grid",
+        "MPPT inputs": "4"
+      },
+      "highlights": [
+        "For commercial and industrial rooftops"
+      ],
+      "images": [
+        "https://svitlobud.com.ua/content/images/5/1200x1200l80mc0/98456519522835.jpg",
+        "https://www.anern.com/uploads/image/20260410/1.png"
+      ],
+      "image_alt": "50kW commercial inverter"
+    },
+    {
+      "quote_only": false,
+      "featured": true,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "512kwh",
+        "lithium",
+        "battery",
+        "lifepo4"
+      ],
+      "seo_title": "5.12kWh Lithium Battery (LiFePO4)",
+      "seo_description": "Wall or rack-mount LiFePO4 battery for hybrid systems.",
+      "sku": "BAT-5L",
+      "name": "5.12kWh Lithium Battery (LiFePO4)",
+      "category": "batteries",
+      "brand": "icare",
+      "description": "Wall or rack-mount LiFePO4 battery for hybrid systems.",
+      "price": 340000,
+      "stock": 30,
+      "warranty": "10 years",
+      "specs": {
+        "Capacity": "5.12 kWh",
+        "Chemistry": "LiFePO4",
+        "Voltage": "51.2 V",
+        "Cycles": "6000",
+        "Depth of discharge": "90 %"
+      },
+      "highlights": [
+        "Built-in battery management system",
+        "Stackable for more capacity"
+      ],
+      "images": [
+        "https://solarstepza.co.za/cdn/shop/files/5.5KVA_5500W48VMPPT100AECCOPureSineWaveHybridInverter_PARALLEL_5.12kWhEccoLithiumBattery48V_fb8f30b2-5172-4f0d-8274-7b0f2058c2d6.png?v=1717754815",
+        "https://svitlobud.com.ua/content/images/5/1200x1200l80mc0/98456519522835.jpg"
+      ],
+      "image_alt": "5.12kWh lithium battery"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "1024kwh",
+        "lithium",
+        "battery",
+        "rack"
+      ],
+      "seo_title": "10.24kWh Lithium Battery Rack",
+      "seo_description": "Rack-mount lithium storage for larger homes.",
+      "sku": "BAT-10L",
+      "name": "10.24kWh Lithium Battery Rack",
+      "category": "batteries",
+      "brand": "icare",
+      "description": "Rack-mount lithium storage for larger homes.",
+      "price": 640000,
+      "stock": 14,
+      "warranty": "10 years",
+      "specs": {
+        "Capacity": "10.24 kWh",
+        "Chemistry": "LiFePO4",
+        "Voltage": "51.2 V",
+        "Cycles": "6000",
+        "Depth of discharge": "90 %"
+      },
+      "highlights": [
+        "Rack-mount design",
+        "Expandable"
+      ],
+      "images": [
+        "https://solarstepza.co.za/cdn/shop/files/5.5KVA_5500W48VMPPT100AECCOPureSineWaveHybridInverter_PARALLEL_5.12kWhEccoLithiumBattery48V_fb8f30b2-5172-4f0d-8274-7b0f2058c2d6.png?v=1717754815",
+        "https://www.anern.com/uploads/image/20260410/1.png"
+      ],
+      "image_alt": "10.24kWh lithium battery rack"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "200ah",
+        "tubular",
+        "deepcycle",
+        "battery"
+      ],
+      "seo_title": "200Ah Tubular Deep-Cycle Battery",
+      "seo_description": "Deep-cycle tubular battery for off-grid and UPS use.",
+      "sku": "BAT-200T",
+      "name": "200Ah Tubular Deep-Cycle Battery",
+      "category": "batteries",
+      "brand": "demo-volt",
+      "description": "Deep-cycle tubular battery for off-grid and UPS use.",
+      "price": 62000,
+      "stock": 80,
+      "warranty": "2 years",
+      "specs": {
+        "Capacity": "200 Ah",
+        "Voltage": "12 V",
+        "Chemistry": "Tubular lead-acid",
+        "Cycles": "1500 at 50 % depth of discharge"
+      },
+      "highlights": [
+        "Low upfront cost",
+        "Suited to UPS and off-grid"
+      ],
+      "images": [
+        "https://www.anern.com/uploads/image/20260410/1.png",
+        "https://solarstepza.co.za/cdn/shop/files/5.5KVA_5500W48VMPPT100AECCOPureSineWaveHybridInverter_PARALLEL_5.12kWhEccoLithiumBattery48V_fb8f30b2-5172-4f0d-8274-7b0f2058c2d6.png?v=1717754815"
+      ],
+      "image_alt": "200Ah tubular battery"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "100ah",
+        "gel",
+        "deepcycle",
+        "battery"
+      ],
+      "seo_title": "100Ah Gel Deep-Cycle Battery",
+      "seo_description": "Maintenance-free gel battery for small solar and backup systems.",
+      "sku": "BAT-100G",
+      "name": "100Ah Gel Deep-Cycle Battery",
+      "category": "batteries",
+      "brand": "demo-volt",
+      "description": "Maintenance-free gel battery for small solar and backup systems.",
+      "price": 48000,
+      "stock": 0,
+      "warranty": "2 years",
+      "specs": {
+        "Capacity": "100 Ah",
+        "Voltage": "12 V",
+        "Chemistry": "Gel lead-acid",
+        "Cycles": "1200 at 50 % depth of discharge"
+      },
+      "highlights": [
+        "Maintenance-free",
+        "Sealed construction"
+      ],
+      "images": [
+        "https://solarstepza.co.za/cdn/shop/files/5.5KVA_5500W48VMPPT100AECCOPureSineWaveHybridInverter_PARALLEL_5.12kWhEccoLithiumBattery48V_fb8f30b2-5172-4f0d-8274-7b0f2058c2d6.png?v=1717754815",
+        "https://svitlobud.com.ua/content/images/5/1200x1200l80mc0/98456519522835.jpg"
+      ],
+      "image_alt": "100Ah gel battery"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "aluminium",
+        "roof",
+        "mounting",
+        "kit",
+        "per"
+      ],
+      "seo_title": "Aluminium Roof Mounting Kit (per panel)",
+      "seo_description": "Rail and clamp kit for pitched or flat roofs.",
+      "sku": "MNT-ROOF",
+      "name": "Aluminium Roof Mounting Kit (per panel)",
+      "category": "mounting",
+      "brand": "icare",
+      "description": "Rail and clamp kit for pitched or flat roofs.",
+      "price": 6500,
+      "stock": 500,
+      "warranty": "10 years",
+      "specs": {
+        "Material": "Anodised aluminium",
+        "Suitable for": "Pitched and flat roofs",
+        "Wind rating": "Per site survey"
+      },
+      "highlights": [
+        "Corrosion resistant",
+        "Quick clamp installation"
+      ],
+      "images": [
+        "https://media.adeo.com/mkp/6fbf7ed31e525b7c5d66849ef3c70a22/media.jpeg?fit=bounds&format=jpg&height=3000&quality=80&width=3000",
+        "https://media.hornbach.nl/hb/packshot/as.122794021.jpg?dvid=8"
+      ],
+      "image_alt": "Aluminium roof mounting kit"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "flatroof",
+        "tilt",
+        "mount",
+        "kit",
+        "per"
+      ],
+      "seo_title": "Flat-Roof Tilt Mount Kit (per panel)",
+      "seo_description": "Adjustable tilt frame for flat concrete roofs.",
+      "sku": "MNT-FLAT",
+      "name": "Flat-Roof Tilt Mount Kit (per panel)",
+      "category": "mounting",
+      "brand": "demo-mount",
+      "description": "Adjustable tilt frame for flat concrete roofs.",
+      "price": 7800,
+      "stock": 320,
+      "warranty": "10 years",
+      "specs": {
+        "Material": "Aluminium with stainless fasteners",
+        "Suitable for": "Flat concrete roofs",
+        "Tilt angle": "Adjustable 10 to 30 degrees"
+      },
+      "highlights": [
+        "Adjustable tilt",
+        "Ballast or anchor fixing"
+      ],
+      "images": [
+        "https://media.hornbach.nl/hb/packshot/as.122794021.jpg?dvid=8",
+        "https://media.adeo.com/mkp/6fbf7ed31e525b7c5d66849ef3c70a22/media.jpeg?fit=bounds&format=jpg&height=3000&quality=80&width=3000"
+      ],
+      "image_alt": "Flat-roof tilt mount kit"
+    },
+    {
+      "quote_only": true,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "galvanised",
+        "groundmount",
+        "structure"
+      ],
+      "seo_title": "Galvanised Ground-Mount Structure",
+      "seo_description": "Custom ground-mount structure sized per project.",
+      "sku": "MNT-GRD",
+      "name": "Galvanised Ground-Mount Structure",
+      "category": "mounting",
+      "brand": "icare",
+      "description": "Custom ground-mount structure sized per project.",
+      "price": null,
+      "stock": 0,
+      "warranty": "10 years",
+      "specs": {
+        "Material": "Hot-dip galvanised steel",
+        "Suitable for": "Open ground",
+        "Wind rating": "Per site survey"
+      },
+      "highlights": [
+        "Engineered per site"
+      ],
+      "images": [
+        "https://media.adeo.com/mkp/6fbf7ed31e525b7c5d66849ef3c70a22/media.jpeg?fit=bounds&format=jpg&height=3000&quality=80&width=3000",
+        "https://media.hornbach.nl/hb/packshot/as.122794021.jpg?dvid=8"
+      ],
+      "image_alt": "Galvanised ground-mount structure"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "6mm",
+        "solar",
+        "cable",
+        "per",
+        "metre"
+      ],
+      "seo_title": "6mm² DC Solar Cable (per metre)",
+      "seo_description": "Double-insulated DC solar cable.",
+      "sku": "CAB-6DC",
+      "name": "6mm² DC Solar Cable (per metre)",
+      "category": "accessories",
+      "brand": "demo-solar",
+      "description": "Double-insulated DC solar cable.",
+      "price": 320,
+      "stock": 4000,
+      "warranty": "Product warranty",
+      "specs": {
+        "Cross-section": "6 mm²",
+        "Rating": "1500 V DC",
+        "Insulation": "Double",
+        "Length": "Per metre"
+      },
+      "highlights": [
+        "UV and weather resistant"
+      ],
+      "images": [
+        "https://media.hornbach.nl/hb/packshot/as.122794021.jpg?dvid=8",
+        "https://svitlobud.com.ua/content/images/5/1200x1200l80mc0/98456519522835.jpg"
+      ],
+      "image_alt": "6mm DC solar cable"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "mc4compatible",
+        "connector",
+        "pair"
+      ],
+      "seo_title": "MC4-Compatible Connector Pair",
+      "seo_description": "Weather-sealed connector pair.",
+      "sku": "ACC-MC4",
+      "name": "MC4-Compatible Connector Pair",
+      "category": "accessories",
+      "brand": "demo-solar",
+      "description": "Weather-sealed connector pair.",
+      "price": 450,
+      "stock": 2000,
+      "warranty": "Product warranty",
+      "specs": {
+        "Rating": "1000 V DC",
+        "Type": "MC4-compatible",
+        "Ingress protection": "IP67"
+      },
+      "highlights": [
+        "Weather sealed"
+      ],
+      "images": [
+        "https://svitlobud.com.ua/content/images/5/1200x1200l80mc0/98456519522835.jpg",
+        "https://media.adeo.com/mkp/6fbf7ed31e525b7c5d66849ef3c70a22/media.jpeg?fit=bounds&format=jpg&height=3000&quality=80&width=3000"
+      ],
+      "image_alt": "MC4-compatible connector pair"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "wifi",
+        "monitoring",
+        "dongle"
+      ],
+      "seo_title": "Wi-Fi Monitoring Dongle",
+      "seo_description": "Plug-in dongle for remote monitoring of compatible inverters.",
+      "sku": "ACC-WIFI",
+      "name": "Wi-Fi Monitoring Dongle",
+      "category": "accessories",
+      "brand": "demo-volt",
+      "description": "Plug-in dongle for remote monitoring of compatible inverters.",
+      "price": 12500,
+      "stock": 150,
+      "warranty": "1 year",
+      "specs": {
+        "Connectivity": "2.4 GHz Wi-Fi",
+        "Compatible": "Demo Volt hybrid and on-grid inverters",
+        "App": "Android and iOS"
+      },
+      "highlights": [
+        "Live production data"
+      ],
+      "images": [
+        "https://media.adeo.com/mkp/6fbf7ed31e525b7c5d66849ef3c70a22/media.jpeg?fit=bounds&format=jpg&height=3000&quality=80&width=3000",
+        "https://media.hornbach.nl/hb/packshot/as.122794021.jpg?dvid=8"
+      ],
+      "image_alt": "Wi-Fi monitoring dongle"
+    },
+    {
+      "quote_only": false,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "surge",
+        "protection",
+        "device"
+      ],
+      "seo_title": "DC Surge Protection Device",
+      "seo_description": "Type II surge protection for the DC side of a solar array.",
+      "sku": "ACC-SPD",
+      "name": "DC Surge Protection Device",
+      "category": "accessories",
+      "brand": "demo-solar",
+      "description": "Type II surge protection for the DC side of a solar array.",
+      "price": 9800,
+      "stock": 120,
+      "warranty": "2 years",
+      "specs": {
+        "Rating": "1000 V DC",
+        "Type": "Type II",
+        "Poles": "2"
+      },
+      "highlights": [
+        "DIN-rail mounting"
+      ],
+      "images": [
+        "https://media.hornbach.nl/hb/packshot/as.122794021.jpg?dvid=8",
+        "https://svitlobud.com.ua/content/images/5/1200x1200l80mc0/98456519522835.jpg"
+      ],
+      "image_alt": "DC surge protection device"
+    },
+    {
+      "quote_only": true,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "3kw",
+        "starter",
+        "home",
+        "solar",
+        "package"
+      ],
+      "seo_title": "3kW Starter Home Solar Package",
+      "seo_description": "Entry-level on-grid package for a small home; final design and price by quotation.",
+      "category": "solar-packages",
+      "brand": "icare",
+      "price": null,
+      "stock": 0,
+      "warranty": "Per component",
+      "sku": "PKG-3K",
+      "name": "3kW Starter Home Solar Package",
+      "description": "Entry-level on-grid package for a small home; final design and price by quotation.",
+      "specs": {
+        "System size": "3 kW",
+        "Panels": "6 x 550W",
+        "Inverter": "3kW on-grid",
+        "Storage": "None"
+      },
+      "includes": [
+        "6 x 550W panels",
+        "3kW on-grid inverter",
+        "Roof mounting kit",
+        "DC cables and connectors",
+        "Protection and earthing"
+      ],
+      "suitable_for": "1 to 2 bedroom home",
+      "images": [
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+        "https://solarstepza.co.za/cdn/shop/files/5.5KVA_5500W48VMPPT100AECCOPureSineWaveHybridInverter_PARALLEL_5.12kWhEccoLithiumBattery48V_fb8f30b2-5172-4f0d-8274-7b0f2058c2d6.png?v=1717754815"
+      ],
+      "image_alt": "3kW starter solar package"
+    },
+    {
+      "quote_only": true,
+      "featured": true,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "5kw",
+        "residential",
+        "hybrid",
+        "solar",
+        "package"
+      ],
+      "seo_title": "5kW Residential Hybrid Solar Package",
+      "seo_description": "Indicative residential package; final design and price by quotation.",
+      "category": "solar-packages",
+      "brand": "icare",
+      "price": null,
+      "stock": 0,
+      "warranty": "Per component",
+      "sku": "PKG-5K",
+      "name": "5kW Residential Hybrid Solar Package",
+      "description": "Indicative residential package; final design and price by quotation.",
+      "specs": {
+        "System size": "5 kW",
+        "Panels": "10 x 550W",
+        "Inverter": "5kW hybrid",
+        "Storage": "Optional"
+      },
+      "includes": [
+        "10 x 550W panels",
+        "5kW hybrid inverter",
+        "Roof mounting kit",
+        "DC cables and connectors",
+        "Protection and earthing"
+      ],
+      "suitable_for": "3 to 4 bedroom home",
+      "images": [
+        "https://solarstepza.co.za/cdn/shop/files/5.5KVA_5500W48VMPPT100AECCOPureSineWaveHybridInverter_PARALLEL_5.12kWhEccoLithiumBattery48V_fb8f30b2-5172-4f0d-8274-7b0f2058c2d6.png?v=1717754815",
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1"
+      ],
+      "image_alt": "5kW residential hybrid package"
+    },
+    {
+      "quote_only": true,
+      "featured": true,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "10kw",
+        "home",
+        "small",
+        "business",
+        "package"
+      ],
+      "seo_title": "10kW Home & Small Business Package",
+      "seo_description": "Indicative package; final design and price by quotation.",
+      "category": "solar-packages",
+      "brand": "icare",
+      "price": null,
+      "stock": 0,
+      "warranty": "Per component",
+      "sku": "PKG-10K",
+      "name": "10kW Home & Small Business Package",
+      "description": "Indicative package; final design and price by quotation.",
+      "specs": {
+        "System size": "10 kW",
+        "Panels": "18 x 550W",
+        "Inverter": "10kW hybrid",
+        "Storage": "Optional"
+      },
+      "includes": [
+        "18 x 550W panels",
+        "10kW three-phase hybrid inverter",
+        "Mounting system",
+        "DC cables, connectors and protection"
+      ],
+      "suitable_for": "Large home or small shop",
+      "images": [
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg"
+      ],
+      "image_alt": "10kW home and small business package"
+    },
+    {
+      "quote_only": true,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "20kw",
+        "commercial",
+        "rooftop",
+        "package"
+      ],
+      "seo_title": "20kW Commercial Rooftop Package",
+      "seo_description": "Commercial rooftop package for offices, clinics and schools; priced by quotation after a site review.",
+      "category": "solar-packages",
+      "brand": "icare",
+      "price": null,
+      "stock": 0,
+      "warranty": "Per component",
+      "sku": "PKG-20K",
+      "name": "20kW Commercial Rooftop Package",
+      "description": "Commercial rooftop package for offices, clinics and schools; priced by quotation after a site review.",
+      "specs": {
+        "System size": "20 kW",
+        "Panels": "36 x 550W",
+        "Inverter": "20kW three-phase",
+        "Storage": "Optional"
+      },
+      "includes": [
+        "36 x 550W panels",
+        "20kW three-phase inverter",
+        "Flat-roof mounting",
+        "Monitoring",
+        "Protection and earthing"
+      ],
+      "suitable_for": "Office, clinic or school",
+      "images": [
+        "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+        "https://solarstepza.co.za/cdn/shop/files/5.5KVA_5500W48VMPPT100AECCOPureSineWaveHybridInverter_PARALLEL_5.12kWhEccoLithiumBattery48V_fb8f30b2-5172-4f0d-8274-7b0f2058c2d6.png?v=1717754815"
+      ],
+      "image_alt": "20kW commercial rooftop package"
+    },
+    {
+      "quote_only": true,
+      "featured": false,
+      "active": true,
+      "demo": true,
+      "tags": [
+        "50kw",
+        "industrial",
+        "package"
+      ],
+      "seo_title": "50kW Industrial Package",
+      "seo_description": "Industrial-scale package; scope and price confirmed by our engineers after a survey.",
+      "category": "solar-packages",
+      "brand": "icare",
+      "price": null,
+      "stock": 0,
+      "warranty": "Per component",
+      "sku": "PKG-50K",
+      "name": "50kW Industrial Package",
+      "description": "Industrial-scale package; scope and price confirmed by our engineers after a survey.",
+      "specs": {
+        "System size": "50 kW",
+        "Panels": "90 x 550W",
+        "Inverter": "50kW commercial",
+        "Storage": "On request"
+      },
+      "includes": [
+        "90 x 550W panels",
+        "50kW commercial inverter",
+        "Mounting structure",
+        "Monitoring",
+        "Protection and earthing"
+      ],
+      "suitable_for": "Factory or warehouse",
+      "images": [
+        "https://solarstepza.co.za/cdn/shop/files/5.5KVA_5500W48VMPPT100AECCOPureSineWaveHybridInverter_PARALLEL_5.12kWhEccoLithiumBattery48V_fb8f30b2-5172-4f0d-8274-7b0f2058c2d6.png?v=1717754815",
+        "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1"
+      ],
+      "image_alt": "50kW industrial package"
+    }
+  ]
+}

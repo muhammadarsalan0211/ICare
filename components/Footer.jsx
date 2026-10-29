@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo.jsx";
-import { COMPANY } from "@/lib/config.js";
+import { getCompany } from "@/lib/site.js";
 
 const cols = [
   { h: "Shop", l: [["Solar panels", "/shop?category=solar-panels"], ["Inverters", "/shop?category=inverters"], ["Batteries", "/shop?category=batteries"], ["Solar packages", "/packages"], ["Compare", "/compare"]] },
@@ -10,7 +10,8 @@ const cols = [
 ];
 
 // Light footer so the navy/grey logo shows in its own colours, with no background chip.
-export default function Footer() {
+export default async function Footer() {
+  const company = await getCompany();
   return (
     <footer className="relative mt-32 overflow-hidden bg-gradient-to-b from-surface to-[#e9eef7] text-muted">
       <div className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-accent/15 blur-3xl" />
@@ -25,8 +26,8 @@ export default function Footer() {
         <div className="grid gap-10 pb-14 md:grid-cols-[1.5fr_repeat(4,1fr)]">
           <div>
             <Logo className="h-24" />
-            <p className="mt-4 max-w-xs text-sm text-navy/80">{COMPANY.tagline}.</p>
-            <address className="mt-4 text-sm not-italic leading-relaxed">{COMPANY.address}<br />{COMPANY.phone}<br />{COMPANY.email}</address>
+            <p className="mt-4 max-w-xs text-sm text-navy/80">{company.tagline}.</p>
+            <address className="mt-4 text-sm not-italic leading-relaxed">{company.address}<br />{company.phone}<br />{company.email}</address>
           </div>
           {cols.map((c) => (
             <nav key={c.h} aria-label={c.h}>
@@ -38,7 +39,7 @@ export default function Footer() {
           ))}
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-navy/10 py-5 text-xs">
-          <span>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} {company.name}. All rights reserved.</span>
           <span className="flex gap-4"><Link href="/policies/privacy" className="hover:text-navy">Privacy</Link><Link href="/policies/terms" className="hover:text-navy">Terms</Link></span>
         </div>
       </div>

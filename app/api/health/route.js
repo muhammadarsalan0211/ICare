@@ -23,5 +23,17 @@ export async function GET() {
   } catch (e) {
     info.error = { name: e?.name, code: e?.code, message: String(e?.message || e).slice(0, 400) };
   }
+  // MongoDB (catalogue and content). Never echo the connection string.
+  info.mongo = { configured: !!process.env.MONGODB_URI };
+  if (info.mongo.configured) {
+    try {
+      const { getDb } = await import("@/lib/mongo.js");
+      const m = await getDb();
+      info.mongo.ok = true; info.mongo.products = await m.collection("products").countDocuments(); info.mongo.projects = await m.collection("projects").countDocuments();
+    } catch (e) {
+      info.mongo.ok = false; info.mongo.error = String(e?.message || e).replace(/\/\/[^@\s]+@/g, "//***@").slice(0, 200);
+      info.ok = false;
+    }
+  } else info.ok = false;
   return Response.json(info, { status: info.ok ? 200 : 500 });
 }

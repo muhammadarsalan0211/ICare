@@ -1,0 +1,27 @@
+{
+  "_note": "DEMO DATA: sab kuch fake hai. Aap isay edit kar sakte hain. Keys jo '_' se shuru hon import mein ignore hoti hain. Sirf demo accounts.",
+  "users": [
+    {
+      "name": "Demo Admin",
+      "email": "admin@demo.local",
+      "role": "super_admin",
+      "password": "Demo12345!",
+      "demo": true
+    },
+    {
+      "name": "Demo Sales",
+      "email": "sales@demo.local",
+      "role": "sales_manager",
+      "password": "Demo12345!",
+      "demo": true
+    },
+    {
+      "name": "Demo Customer",
+      "email": "customer@demo.local",
+      "role": "customer",
+      "phone": "+92 300 0000001",
+      "password": "Demo12345!",
+      "demo": true
+    }
+  ]
+}

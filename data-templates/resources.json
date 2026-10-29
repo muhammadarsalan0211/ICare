@@ -1,0 +1,89 @@
+{
+  "_note": "DEMO DATA: sab kuch fake hai. Taswiren dusri websites ke links hain (sirf test ke liye); launch se pehle apni licensed taswiren lagayen. Keys jo '_' se shuru hon import mein ignore hoti hain.",
+  "resources": [
+    {
+      "slug": "how-solar-panels-generate-electricity",
+      "title": "How Solar Panels Generate Electricity",
+      "category": "Basics",
+      "read_minutes": 4,
+      "excerpt": "From sunlight to usable power in a few simple steps.",
+      "body": "## Sunlight to current\n\nSolar cells are made of semiconductor material. When sunlight hits them, it frees electrons and creates a direct current (DC).\n\n## From DC to AC\n\nHomes use alternating current (AC), so an inverter converts the panels' DC output into AC.\n\n## What affects output\n\nSunlight intensity, panel temperature, shading, dirt and the angle of the panels all change how much power you get. Output is highest around midday and drops in the morning and evening.\n\n## Why ratings matter\n\nA panel's watt rating is measured under standard test conditions. Real-world output is usually lower, which is why system sizing includes an allowance for losses.",
+      "cover": "https://www.npcelectric.com/uploads/news/6c1b77b228d85dd4b17b3cad27ce99576a17ac933af41.webp",
+      "published_on": "2026-01-20",
+      "author": "iCare Editorial (demo)",
+      "demo": true
+    },
+    {
+      "slug": "choosing-the-right-solar-inverter",
+      "title": "Choosing the Right Solar Inverter",
+      "category": "Buying guide",
+      "read_minutes": 5,
+      "excerpt": "Size, phase, MPPT inputs and battery support: what to check.",
+      "body": "## Match the inverter to the array\n\nThe inverter's rated output should be close to the array size. A slightly larger array than inverter rating is common and acceptable.\n\n## Single or three-phase\n\nUse a three-phase inverter if your supply is three-phase, or if you want to balance larger loads across phases.\n\n## MPPT inputs\n\nMore MPPT inputs let you connect roof sections facing different directions without losing output.\n\n## Battery support\n\nIf you plan to add storage, choose a hybrid inverter and check which battery voltage and communication protocol it supports.\n\n## Monitoring and warranty\n\nLook for app monitoring and a clear warranty period.",
+      "cover": "https://e-greenelectrical.com.au/wp-content/uploads/2024/06/uses-of-solar-energy.jpg",
+      "published_on": "2026-02-03",
+      "author": "iCare Editorial (demo)",
+      "demo": true
+    },
+    {
+      "slug": "lithium-vs-tubular-solar-batteries",
+      "title": "Lithium vs Tubular Solar Batteries",
+      "category": "Buying guide",
+      "read_minutes": 5,
+      "excerpt": "Cost, life, capacity and maintenance compared in plain terms.",
+      "body": "## Chemistry\n\nLithium (LiFePO4) batteries last longer and can use more of their capacity. Lead-acid batteries cost less up front but need more replacement over time.\n\n## Capacity\n\nAdd up the loads you want to run in an outage and the hours you need them. Multiply watts by hours to get watt-hours, then add a margin.\n\n## Cycles and depth of discharge\n\nA higher cycle rating at a given depth of discharge means a longer life. Always compare the two together.\n\n## Compatibility\n\nCheck the battery voltage and communication protocol against your inverter before you buy.",
+      "cover": "https://solarstepza.co.za/cdn/shop/files/5.5KVA_5500W48VMPPT100AECCOPureSineWaveHybridInverter_PARALLEL_5.12kWhEccoLithiumBattery48V_fb8f30b2-5172-4f0d-8274-7b0f2058c2d6.png?v=1717754815",
+      "published_on": "2026-03-12",
+      "author": "iCare Editorial (demo)",
+      "demo": true
+    },
+    {
+      "slug": "how-to-maintain-your-solar-system",
+      "title": "How to Maintain Your Solar System",
+      "category": "Guide",
+      "read_minutes": 3,
+      "excerpt": "What to check and when, to keep a system performing.",
+      "body": "## Every month\n\nCheck the inverter display or app for faults and note daily production.\n\n## Every few months\n\nClean the panels early in the morning with water and a soft brush. Do not use harsh chemicals.\n\n## Twice a year\n\nLook for loose cables, damaged connectors, bird nests under the array and any new shading.\n\n## Every year\n\nHave a technician check connections, earthing and the mounting structure. Keep your invoice and serial numbers for warranty claims.",
+      "cover": "https://e-greenelectrical.com.au/wp-content/uploads/2024/06/uses-of-solar-energy.jpg",
+      "published_on": "2026-04-15",
+      "author": "iCare Editorial (demo)",
+      "demo": true
+    },
+    {
+      "slug": "understanding-on-grid-off-grid-and-hybrid-systems",
+      "title": "Understanding On-Grid, Off-Grid and Hybrid Systems",
+      "category": "Buying guide",
+      "read_minutes": 4,
+      "excerpt": "What each inverter type does and which one suits your situation.",
+      "body": "## On-grid\n\nAn on-grid inverter works together with the utility supply. It is usually the lowest-cost option, but it shuts down when the grid fails.\n\n## Hybrid\n\nA hybrid inverter can feed your home, charge a battery and use the grid. It keeps selected loads running during an outage.\n\n## Off-grid\n\nAn off-grid inverter runs without any utility connection. It needs enough battery storage and often a generator input for long cloudy spells.\n\n## Which to choose\n\nIf outages are rare and you only want lower bills, on-grid is enough. If backup matters, choose hybrid. If there is no grid, choose off-grid.",
+      "cover": "https://www.npcelectric.com/uploads/news/6c1b77b228d85dd4b17b3cad27ce99576a17ac933af41.webp",
+      "published_on": "2026-02-24",
+      "author": "iCare Editorial (demo)",
+      "demo": true
+    },
+    {
+      "slug": "how-to-size-a-home-solar-system",
+      "title": "How to size a home solar system",
+      "category": "Buying guide",
+      "read_minutes": 5,
+      "excerpt": "A simple way to estimate how many panels you need from your electricity bill.",
+      "body": "## Start with your bill\n\nLook at the last six to twelve months of bills and note the units (kWh) used each month. Average them to get your typical monthly use.\n\n## Turn units into a system size\n\nDivide the monthly units by 30 to get daily use. Then divide by the peak sun hours for your area (often 4.5 to 5.5) and by a performance ratio of about 0.75 to allow for real-world losses. The result is the array size in kW.\n\n## Count the panels\n\nDivide the array size by the rating of one panel. For example, a 7 kW array with 550W panels needs about 13 panels.\n\n## What this does not include\n\nShading, roof direction, tilt and inverter limits all change the real answer. Treat this as a starting point and ask for a site review before you buy.",
+      "cover": "https://e-greenelectrical.com.au/wp-content/uploads/2024/06/uses-of-solar-energy.jpg",
+      "published_on": "2026-02-10",
+      "author": "iCare Editorial (demo)",
+      "demo": true
+    },
+    {
+      "slug": "net-metering-basics",
+      "title": "Net metering basics",
+      "category": "Guide",
+      "read_minutes": 4,
+      "excerpt": "A plain-language overview of exporting surplus solar power.",
+      "body": "## The idea\n\nWith net metering, power your system produces but you do not use can flow to the grid and be credited against what you draw later.\n\n## Why rules matter\n\nNet-metering policies, limits and approval steps differ by utility and change over time. Always check the current rules with your distribution company before you design a grid-tied system.\n\n## Practical steps\n\nGet a site assessment, confirm the allowed system size, and use an inverter that meets the utility's technical requirements.\n\nThis article is general information, not legal or regulatory advice.",
+      "cover": "https://www.npcelectric.com/uploads/news/6c1b77b228d85dd4b17b3cad27ce99576a17ac933af41.webp",
+      "published_on": "2026-03-30",
+      "author": "iCare Editorial (demo)",
+      "demo": true
+    }
+  ]
+}

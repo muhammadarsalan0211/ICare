@@ -1,18 +1,25 @@
-import { db } from "@/lib/db.js";
+import { getDb } from "@/lib/mongo.js";
 import { COMPANY } from "@/lib/config.js";
-import { SOLUTIONS, POLICIES } from "@/lib/content.js";
+import { POLICY_SLUGS } from "@/lib/site.js";
 
 export const dynamic = "force-dynamic";
 
-export default function sitemap() {
+export default async function sitemap() {
   const base = COMPANY.site.replace(/\/$/, "");
-  const fixed = ["", "/shop", "/packages", "/brands", "/builder", "/compare", "/resources", "/faq", "/about", "/contact", "/projects", "/quote/new"];
+  const db = await getDb();
+  const ids = async (name, filter = {}) => (await db.collection(name).find(filter, { projection: { slug: 1 } }).toArray()).map((d) => d.slug || d._id);
+  const [products, projects, resources, categories, solutions] = await Promise.all([
+    ids("products", { active: { $ne: false } }), ids("projects"), ids("resources"), ids("categories"), ids("solutions"),
+  ]);
+  const fixed = ["", "/shop", "/packages", "/brands", "/builder", "/compare", "/projects", "/resources", "/faq", "/about", "/contact", "/quote/new"];
   const paths = [
     ...fixed,
-    ...Object.keys(SOLUTIONS).map((s) => `/solutions/${s}`),
-    ...Object.keys(POLICIES).map((p) => `/policies/${p}`),
-    ...db.prepare("SELECT slug FROM categories").all().filter((c) => c.slug !== "solar-packages").map((c) => `/shop?category=${c.slug}`),
-    ...db.prepare("SELECT slug FROM products WHERE active=1").all().map((p) => `/product/${p.slug}`),
+    ...solutions.map((s) => `/solutions/${s}`),
+    ...POLICY_SLUGS.map((p) => `/policies/${p}`),
+    ...categories.filter((c) => c !== "solar-packages").map((c) => `/shop?category=${c}`),
+    ...products.map((p) => `/product/${String(p).toLowerCase()}`),
+    ...projects.map((p) => `/projects/${p}`),
+    ...resources.map((r) => `/resources/${r}`),
   ];
   return paths.map((p) => ({ url: `${base}${p}` }));
 }

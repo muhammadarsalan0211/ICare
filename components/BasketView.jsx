@@ -5,6 +5,7 @@ import { useBaskets } from "./CartProvider.jsx";
 import { lookupProducts } from "@/app/actions/shop.js";
 import { computeTotals } from "@/lib/pricing.js";
 import { money } from "@/lib/format.js";
+import Img from "./Img.jsx";
 import ProductArt from "./ProductArt.jsx";
 
 // Shared hook: joins the local {id, qty} list with live catalogue rows.
@@ -17,7 +18,7 @@ export function useBasketLines(kind) {
     if (!b.ready) return;
     let live = true;
     if (!key) return;
-    lookupProducts(key.split(",").map(Number)).then((r) => live && setRows(r));
+    lookupProducts(key.split(",")).then((r) => live && setRows(r));
     return () => { live = false; };
   }, [key, b.ready]);
   const lines = useMemo(() => {
@@ -51,7 +52,7 @@ export default function BasketView({ kind }) {
       <ul className="space-y-3">
         {lines.map((l) => (
           <li key={l.id} className="card flex gap-4 p-3 sm:p-4">
-            <ProductArt category={l.category_slug} className="hidden aspect-[4/3] w-28 shrink-0 rounded sm:block" />
+            <div className="hidden aspect-[4/3] w-28 shrink-0 overflow-hidden rounded bg-white sm:block"><Img src={l.image} alt={l.name} className="h-full w-full object-contain p-1" fallback={<ProductArt category={l.category_slug} className="h-full w-full" />} /></div>
             <div className="min-w-0 flex-1">
               <Link href={`/product/${l.slug}`} className="font-semibold text-navy hover:underline">{l.name}</Link>
               <p className="text-xs text-muted">SKU {l.sku}</p>

@@ -53,7 +53,7 @@
 
 /* Zoom-invariant scaling.
    Every size is in rem, so the whole design scales with the root font size.
-   From 70rem (1120px) up, the root size is a fixed fraction of the viewport width (17.44px at 1440px),
+   From 70rem (1120px) up, the root size is a fixed fraction of the viewport width (--ui-scale x 17.44px at 1440px),
    so the page looks the same at any browser zoom or screen resolution: at 80% zoom the viewport is 25%
    wider and the root size 25% larger, which cancels out exactly. Below 70rem the usual responsive
    layout takes over (tablets, phones, or heavy zoom-in). */
@@ -61,8 +61,12 @@ html {
   font-size: clamp(93.75%, 0.82rem + 0.3vw, 112.5%);
 }
 @media (min-width: 70rem) {
-  html { font-size: 1.211vw; }
+  /* --ui-scale is the one knob for overall size: 1 = the original size, 0.8 = how it looked at 80% browser zoom. */
+  html { --ui-scale: 0.8; font-size: calc(1.211vw * var(--ui-scale)); }
 }
+/* Delay for hero animations while the first-visit intro curtain plays. Pure CSS so server and client markup match. */
+:root { --intro-delay: 0s; }
+html:not([data-intro="skip"]) { --intro-delay: 1.7s; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }

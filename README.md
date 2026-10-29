@@ -23,3 +23,10 @@ Replace placeholder company details; add real products, images and datasheets; h
 On Vercel the project folder is read-only, so the SQLite file is created in the OS temp dir (`/tmp/icare-data`). That storage is **ephemeral**: demo data re-seeds on cold starts and is not shared between instances, so orders, quotes and registrations can disappear. It is fine for showing the design; for real use run on a host with a persistent disk (set `DATA_DIR`) or move to a hosted database.
 
 In the Vercel dashboard set Project Settings > Environment Variables (they are **not** read from `.env.example`): `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `NEXT_PUBLIC_SITE_URL`. Never put real secrets in `.env.example`.
+
+## MongoDB data
+Set `MONGODB_URI` (and `MONGODB_DB`) in `.env.local`, then load the demo data (catalogue, projects, guides, FAQ, settings):
+```bash
+node --env-file=.env.local scripts/import-data.mjs --reset
+```
+Users, orders and quotes are still stored in SQLite for now. On Vercel add the same two variables in Project Settings and allow Atlas network access from anywhere (0.0.0.0/0).

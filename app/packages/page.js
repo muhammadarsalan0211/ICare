@@ -13,8 +13,8 @@ const includes = [
   ["Engineer-confirmed", "Final size and design are confirmed by our team before you commit."],
 ];
 
-export default function Packages() {
-  const items = getPackages();
+export default async function Packages() {
+  const items = await getPackages();
   return (
     <>
       <PageHeader eyebrow="Complete systems" title="Solar packages">Ready-to-quote systems with everything specified together. Packages are priced by quotation so the design fits your site.</PageHeader>

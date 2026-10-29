@@ -4,7 +4,7 @@ import path from "node:path";
 import { getUser } from "@/lib/auth.js";
 import { canView } from "@/lib/access.js";
 import { getQuote, QUOTE_STATUS } from "@/lib/quotes.js";
-import { COMPANY } from "@/lib/config.js";
+import { getCompany } from "@/lib/site.js";
 
 export const runtime = "nodejs";
 
@@ -14,6 +14,7 @@ const pkr = (n) => `PKR ${Math.round(n).toLocaleString("en-US")}`;
 
 export async function GET(req, { params }) {
   const { ref } = await params;
+  const COMPANY = await getCompany();
   const email = new URL(req.url).searchParams.get("e") || "";
   const q = getQuote(ref);
   if (!canView(q, await getUser(), email) || q.status === "requested" || !q.priced) return new Response("Not found", { status: 404 });

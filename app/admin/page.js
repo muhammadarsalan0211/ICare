@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { db } from "@/lib/db.js";
+import { getDb } from "@/lib/mongo.js";
 import { money, dateFmt } from "@/lib/format.js";
 
 export const metadata = { title: "Dashboard" };
 
-export default function AdminHome() {
+export default async function AdminHome() {
   const one = (sql, ...a) => db.prepare(sql).get(...a);
   const stats = {
     orders: one("SELECT COUNT(*) c FROM orders").c,
@@ -13,7 +14,7 @@ export default function AdminHome() {
     openQuotes: one("SELECT COUNT(*) c FROM quotes WHERE status IN ('requested','revision_requested')").c,
     customers: one("SELECT COUNT(*) c FROM users WHERE role='customer'").c,
   };
-  const low = db.prepare("SELECT id,sku,name,stock FROM products WHERE quote_only=0 AND active=1 AND stock<=5 ORDER BY stock LIMIT 8").all();
+  const low = (await (await getDb()).collection("products").find({ quote_only: { $ne: true }, active: { $ne: false }, stock: { $lte: 5 } }).sort({ stock: 1 }).limit(8).toArray()).map((p) => ({ id: p._id, sku: p.sku, name: p.name, stock: p.stock }));
   const recent = db.prepare("SELECT ref,name,total,status,created_at FROM orders ORDER BY id DESC LIMIT 6").all();
   const byStatus = db.prepare("SELECT status, COUNT(*) c FROM orders GROUP BY status").all();
   const top = db.prepare("SELECT name, SUM(qty) q FROM order_items GROUP BY name ORDER BY q DESC LIMIT 5").all();

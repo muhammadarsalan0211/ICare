@@ -1,0 +1,41 @@
+{
+  "_note": "DEMO DATA: sab kuch fake hai. Taswiren dusri websites ke links hain (sirf test ke liye); launch se pehle apni licensed taswiren lagayen. Keys jo '_' se shuru hon import mein ignore hoti hain.",
+  "brands": [
+    {
+      "slug": "icare",
+      "name": "iCare",
+      "logo": "logo/logo.svg",
+      "country": "Pakistan",
+      "website": "https://example.com",
+      "description": "The store's own brand for packages, batteries and mounting.",
+      "demo": true
+    },
+    {
+      "slug": "demo-solar",
+      "name": "Demo Solar",
+      "logo": "brands/demo-solar.svg",
+      "country": "Pakistan",
+      "website": "https://example.com",
+      "description": "A demo panel and cable brand used to test the catalogue.",
+      "demo": true
+    },
+    {
+      "slug": "demo-volt",
+      "name": "Demo Volt",
+      "logo": "brands/demo-volt.svg",
+      "country": "Pakistan",
+      "website": "https://example.com",
+      "description": "A demo inverter and battery brand used to test the catalogue.",
+      "demo": true
+    },
+    {
+      "slug": "demo-mount",
+      "name": "Demo Mount",
+      "logo": "brands/demo-mount.svg",
+      "country": "Pakistan",
+      "website": "https://example.com",
+      "description": "A demo brand for mounting structures.",
+      "demo": true
+    }
+  ]
+}

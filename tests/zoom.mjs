@@ -27,7 +27,12 @@ for (const path of PAGES) {
     const ctx = await browser.newContext({ viewport: { width: Math.round(1440 / z), height: Math.round(900 / z) }, deviceScaleFactor: z });
     const p = await ctx.newPage();
     await p.goto(BASE + path);
-    await p.waitForTimeout(2600);
+    await p.waitForTimeout(2200);
+    // Scroll through the page so every scroll-triggered reveal has finished before measuring.
+    const total = await p.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < total; y += 300) { await p.evaluate((v) => window.scrollTo(0, v), y); await p.waitForTimeout(60); }
+    await p.evaluate(() => window.scrollTo(0, 0));
+    await p.waitForTimeout(1600);
     results[z] = await measure(p);
     await ctx.close();
   }

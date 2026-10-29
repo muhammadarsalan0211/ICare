@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { db } from "@/lib/db.js";
+import { getDb } from "@/lib/mongo.js";
+import { getProjects, getTestimonials } from "@/lib/site.js";
+import ProjectCard from "@/components/ProjectCard.jsx";
+import Testimonials from "@/components/Testimonials.jsx";
+import Img from "@/components/Img.jsx";
 import { getShopCategories, getFeatured, getPackages } from "@/lib/catalog.js";
 import ProductCard from "@/components/ProductCard.jsx";
 import PackageCard from "@/components/PackageCard.jsx";
@@ -31,15 +35,13 @@ const perks = [
 
 const Svg = ({ d, className = "h-6 w-6" }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden><path d={d} /></svg>;
 
-export default function Home() {
-  const cats = getShopCategories();
-  const packages = getPackages().slice(0, 3);
-  const featured = getFeatured(8);
-  const counts = {
-    products: db.prepare("SELECT COUNT(*) c FROM products WHERE active=1").get().c,
-    brands: db.prepare("SELECT COUNT(*) c FROM brands").get().c,
-    categories: cats.length,
-  };
+export default async function Home() {
+  const [cats, allPackages, featured, projects, testimonials, db] = await Promise.all([
+    getShopCategories(), getPackages(), getFeatured(8), getProjects({ featured: true, limit: 3 }), getTestimonials(), getDb(),
+  ]);
+  const packages = allPackages.slice(0, 3);
+  const [productCount, brandCount] = await Promise.all([db.collection("products").countDocuments({ active: { $ne: false } }), db.collection("brands").countDocuments()]);
+  const counts = { products: productCount, brands: brandCount, categories: cats.length };
   const marquee = ["Solar panels", "Hybrid inverters", "Lithium batteries", "Mounting systems", "Complete packages", "Formal quotations", "Bulk pricing", "System sizing"];
 
   return (
@@ -95,7 +97,7 @@ export default function Home() {
           {cats.map((c, i) => (
             <Item key={c.slug} className={i === 0 ? "col-span-2 row-span-2 lg:col-span-2" : i === 1 ? "col-span-2 lg:col-span-2" : i < 4 ? "lg:col-span-1" : "col-span-2 lg:col-span-4"}>
               <Link href={`/shop?category=${c.slug}`} className="group relative flex h-full min-h-[11rem] flex-col justify-end overflow-hidden rounded-2xl border border-line bg-surface p-5 transition-all duration-500 hover:-translate-y-1 hover:border-navy/30 hover:shadow-[var(--shadow-lift)]">
-                <ProductArt category={c.slug} className="absolute inset-0 h-full w-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-110" />
+                <Img src={c.image} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" fallback={<ProductArt category={c.slug} className="absolute inset-0 h-full w-full object-cover opacity-90" />} />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-900/85 via-navy-900/20 to-transparent" />
                 <div className="relative text-white"><h3 className="font-display text-lg font-bold">{c.name}</h3><p className="line-clamp-2 text-xs text-white/75 opacity-0 transition-opacity duration-300 group-hover:opacity-100">{c.blurb}</p></div>
               </Link>
@@ -146,6 +148,16 @@ export default function Home() {
         </Stagger>
       </section>
 
+      {/* PROJECTS */}
+      {projects.length > 0 && (
+        <section className="container-x pt-24">
+          <Reveal><p className="eyebrow">Projects</p><div className="flex flex-wrap items-end justify-between gap-4"><RevealHeading text="Recent installations" className="h-section" /><Link href="/projects" className="link-u font-semibold text-navy">All projects →</Link></div></Reveal>
+          <Stagger className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {projects.map((p) => <Item key={p.id}><ProjectCard p={p} /></Item>)}
+          </Stagger>
+        </section>
+      )}
+
       {/* BUILDER TEASER */}
       <section className="container-x pt-24">
         <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-surface to-white p-8 ring-1 ring-line sm:p-12 lg:p-16">
@@ -182,6 +194,13 @@ export default function Home() {
           ))}
         </Stagger>
       </section>
+      {/* TESTIMONIALS (demo content until real quotes are added) */}
+      {testimonials.length > 0 && (
+        <section className="container-x pt-24">
+          <Reveal className="max-w-2xl"><p className="eyebrow">Customers</p><RevealHeading text="What people say about working with us" className="h-section" /></Reveal>
+          <Reveal className="mt-10"><Testimonials items={testimonials} /></Reveal>
+        </section>
+      )}
     </>
   );
 }

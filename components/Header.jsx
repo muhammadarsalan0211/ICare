@@ -27,7 +27,7 @@ const icon = "inline-flex h-10 w-10 items-center justify-center rounded-full tex
 
 export default async function Header() {
   const user = await getUser();
-  const categories = getShopCategories();
+  const categories = await getShopCategories();
   return (
     <HeaderFrame>
       {/* Fixed-height, three-zone bar: navigation left, logo centred, actions right. */}

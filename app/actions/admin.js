@@ -2,11 +2,14 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db, audit } from "@/lib/db.js";
+import { getDb } from "@/lib/mongo.js";
+import { getCategories, getBrands, invalidateCatalogCache, releaseStock } from "@/lib/catalog.js";
 import { requirePerm } from "@/lib/auth.js";
-import { clean } from "@/lib/validate.js";
+import { clean, isSku } from "@/lib/validate.js";
 
 const int = (v) => Math.max(0, Math.round(Number(v) || 0));
 const slugify = (s) => clean(s, 80).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const lines = (text, max = 12) => String(text || "").split("\n").map((l) => clean(l, 600)).filter(Boolean).slice(0, max);
 
 // "Key: Value" per line -> JSON object
 function parseSpecs(text) {
@@ -17,42 +20,50 @@ function parseSpecs(text) {
   }
   return out;
 }
+const isImageRef = (v) => /^https?:\/\/\S+$/i.test(v) || /^[A-Za-z0-9._\/-]+$/.test(v);
 
+// Products live in MongoDB. `id` is the product's SKU (its _id); null when creating.
 export async function saveProduct(id, _prev, fd) {
   const u = await requirePerm("products");
-  const sku = clean(fd.get("sku"), 40).toUpperCase(), name = clean(fd.get("name"), 160);
+  const sku = id || clean(fd.get("sku"), 40).toUpperCase(), name = clean(fd.get("name"), 160);
   if (!sku || !name) return { error: "SKU and name are required." };
-  const quoteOnly = fd.get("quote_only") ? 1 : 0;
+  if (!isSku(sku)) return { error: "SKU may only contain letters, numbers, dots, dashes and underscores." };
+  const quoteOnly = !!fd.get("quote_only");
   const priceRaw = String(fd.get("price") ?? "").trim();
   const price = priceRaw === "" ? null : int(priceRaw);
   if (!quoteOnly && price == null) return { error: "Set a price, or mark the product as quote-only." };
-  const cat = Number(fd.get("category_id")), brand = Number(fd.get("brand_id")) || null;
-  if (!db.prepare("SELECT 1 FROM categories WHERE id=?").get(cat)) return { error: "Choose a category." };
-  const vals = [sku, name, clean(fd.get("description"), 2000), cat, brand, price, quoteOnly, int(fd.get("stock")),
-    clean(fd.get("warranty"), 120), JSON.stringify(parseSpecs(fd.get("specs"))), fd.get("featured") ? 1 : 0, fd.get("active") ? 1 : 0];
-  try {
-    if (id) {
-      db.prepare("UPDATE products SET sku=?,name=?,description=?,category_id=?,brand_id=?,price=?,quote_only=?,stock=?,warranty=?,specs=?,featured=?,active=? WHERE id=?").run(...vals, id);
-      audit(u.id, "product.updated", `${sku}`);
-    } else {
-      let slug = slugify(sku) || slugify(name), n = 1;
-      while (db.prepare("SELECT 1 FROM products WHERE slug=?").get(slug)) slug = `${slugify(sku)}-${++n}`;
-      db.prepare("INSERT INTO products (sku,name,description,category_id,brand_id,price,quote_only,stock,warranty,specs,featured,active,slug) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)").run(...vals, slug);
-      audit(u.id, "product.created", sku);
-    }
-  } catch (e) {
-    if (String(e.message).includes("UNIQUE")) return { error: "That SKU already exists." };
-    throw e;
+
+  invalidateCatalogCache();
+  const category = clean(fd.get("category"), 60), brand = clean(fd.get("brand"), 60) || null;
+  if (!(await getCategories()).some((c) => c.slug === category)) return { error: "Choose a category." };
+  if (brand && !(await getBrands()).some((b) => b.slug === brand)) return { error: "Unknown brand." };
+  const images = lines(fd.get("images"));
+  if (images.some((i) => !isImageRef(i))) return { error: "Images must be https links or file paths, one per line." };
+
+  const specs = parseSpecs(fd.get("specs")), description = clean(fd.get("description"), 2000);
+  const doc = {
+    name, description, category, brand, price, quote_only: quoteOnly, stock: int(fd.get("stock")), warranty: clean(fd.get("warranty"), 120),
+    specs, images, featured: !!fd.get("featured"), active: !!fd.get("active"), updated_at: new Date(),
+    search: [sku, name, description, ...Object.values(specs)].join(" ").toLowerCase(),
+  };
+  const col = (await getDb()).collection("products");
+  if (id) {
+    await col.updateOne({ _id: id }, { $set: doc });
+    audit(u.id, "product.updated", sku);
+  } else {
+    if (await col.findOne({ _id: sku }, { projection: { _id: 1 } })) return { error: "That SKU already exists." };
+    await col.insertOne({ _id: sku, sku, slug: sku.toLowerCase(), created_at: new Date(), ...doc });
+    audit(u.id, "product.created", sku);
   }
-  revalidatePath("/shop"); revalidatePath("/admin/products");
+  revalidatePath("/shop"); revalidatePath("/admin/products"); revalidatePath(`/product/${sku.toLowerCase()}`);
   redirect("/admin/products");
 }
 
 export async function adjustStock(id, fd) {
   const u = await requirePerm("products");
   const stock = int(fd.get("stock"));
-  db.prepare("UPDATE products SET stock=? WHERE id=?").run(stock, id);
-  audit(u.id, "stock.set", `product ${id} -> ${stock}`);
+  await (await getDb()).collection("products").updateOne({ _id: id }, { $set: { stock } });
+  audit(u.id, "stock.set", `${id} -> ${stock}`);
   revalidatePath("/admin/products");
 }
 
@@ -63,14 +74,11 @@ export async function updateOrder(id, fd) {
   const status = clean(fd.get("status"), 20), pay = clean(fd.get("payment_status"), 20);
   if (!ORDER_STATUS.includes(status) || !PAY_STATUS.includes(pay)) return;
   const prev = db.prepare("SELECT status FROM orders WHERE id=?").get(id);
-  db.transaction(() => {
-    db.prepare("UPDATE orders SET status=?, payment_status=?, tracking=? WHERE id=?").run(status, pay, clean(fd.get("tracking"), 120) || null, id);
-    // Cancelling returns stock exactly once.
-    if (status === "cancelled" && prev?.status !== "cancelled") {
-      for (const i of db.prepare("SELECT product_id, qty FROM order_items WHERE order_id=?").all(id))
-        db.prepare("UPDATE products SET stock=stock+? WHERE id=?").run(i.qty, i.product_id);
-    }
-  })();
+  db.prepare("UPDATE orders SET status=?, payment_status=?, tracking=? WHERE id=?").run(status, pay, clean(fd.get("tracking"), 120) || null, id);
+  // Cancelling returns stock (held in MongoDB) exactly once.
+  if (status === "cancelled" && prev?.status !== "cancelled") {
+    await releaseStock(db.prepare("SELECT sku, qty FROM order_items WHERE order_id=?").all(id).map((i) => ({ id: i.sku, qty: i.qty })));
+  }
   audit(u.id, "order.updated", `${id}: ${status}/${pay}`);
   revalidatePath("/admin/orders");
 }
@@ -89,9 +97,11 @@ export async function addTaxonomy(kind, fd) {
   const u = await requirePerm("products");
   const name = clean(fd.get("name"), 80), slug = slugify(name);
   if (!name || !slug) return;
-  if (kind === "category") db.prepare("INSERT OR IGNORE INTO categories (slug,name,sort) VALUES (?,?,99)").run(slug, name);
-  else if (kind === "brand") db.prepare("INSERT OR IGNORE INTO brands (slug,name) VALUES (?,?)").run(slug, name);
+  const mdb = await getDb();
+  if (kind === "category") await mdb.collection("categories").updateOne({ _id: slug }, { $setOnInsert: { slug, name, blurb: "", image: "", sort: 99 } }, { upsert: true });
+  else if (kind === "brand") await mdb.collection("brands").updateOne({ _id: slug }, { $setOnInsert: { slug, name, logo: "", description: "" } }, { upsert: true });
   else return;
+  invalidateCatalogCache();
   audit(u.id, `${kind}.created`, name);
   revalidatePath("/admin/catalog");
 }

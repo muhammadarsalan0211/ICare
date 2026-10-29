@@ -1,0 +1,41 @@
+{
+  "_note": "DEMO DATA: sab kuch fake hai. Taswiren dusri websites ke links hain (sirf test ke liye); launch se pehle apni licensed taswiren lagayen. Keys jo '_' se shuru hon import mein ignore hoti hain. Sirf test ke liye.",
+  "testimonials": [
+    {
+      "quote": "The quotation was clear and itemised, and the team answered every question before we decided.",
+      "name": "Hamza Raza",
+      "role": "Resident committee member",
+      "city": "Lahore",
+      "rating": 5,
+      "project": "apartment-solar-installation-lahore",
+      "demo": true
+    },
+    {
+      "quote": "Ordering the panels online and tracking the delivery was straightforward.",
+      "name": "Sana Malik",
+      "role": "Homeowner",
+      "city": "Karachi",
+      "rating": 5,
+      "project": "residential-rooftop-installation-karachi",
+      "demo": true
+    },
+    {
+      "quote": "We asked for one revision on the quotation and it came back the next day with the change.",
+      "name": "Faisal Ahmed",
+      "role": "School administrator",
+      "city": "Lahore",
+      "rating": 4,
+      "project": "school-solar-installation-lahore",
+      "demo": true
+    },
+    {
+      "quote": "Good communication through a phased installation around our production schedule.",
+      "name": "Usman Tariq",
+      "role": "Operations manager",
+      "city": "Faisalabad",
+      "rating": 5,
+      "project": "factory-solar-power-project-faisalabad",
+      "demo": true
+    }
+  ]
+}

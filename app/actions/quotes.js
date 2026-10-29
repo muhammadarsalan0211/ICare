@@ -7,6 +7,7 @@ import { getQuote } from "@/lib/quotes.js";
 import { computeTotals, makeRef } from "@/lib/pricing.js";
 import { RULES } from "@/lib/config.js";
 import { clean } from "@/lib/validate.js";
+import { consumeStock } from "@/lib/catalog.js";
 
 const int = (v, max = 1e9) => Math.min(max, Math.max(0, Math.round(Number(v) || 0)));
 
@@ -78,11 +79,12 @@ export async function convertQuote(ref) {
       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`).run(orderRef, q.user_id, `quote:${q.ref}`, q.name, q.email, q.phone, q.project?.slice(0, 300) || "", "", "bank", t.subtotal, t.shipping, t.tax, t.total);
     const ins = db.prepare("INSERT INTO order_items (order_id,product_id,sku,name,unit_price,qty) VALUES (?,?,?,?,?,?)");
     for (const i of q.items) {
-      ins.run(o.lastInsertRowid, i.product_id, i.sku, i.name, i.unit_price, i.qty);
-      db.prepare("UPDATE products SET stock=MAX(stock-?,0) WHERE id=? AND quote_only=0").run(i.qty, i.product_id);
+      ins.run(o.lastInsertRowid, null, i.sku, i.name, i.unit_price, i.qty);
     }
     db.prepare("UPDATE quotes SET status='converted', order_ref=? WHERE id=?").run(orderRef, q.id);
   })();
+  // Stock is held in MongoDB: reduce it for the converted lines (never below zero, quote-only products ignored).
+  await consumeStock(q.items.map((i) => ({ id: i.sku, qty: i.qty })));
   audit(user.id, "quote.converted", `${ref} -> ${orderRef}`);
   revalidatePath(`/quote/${ref}`);
   return { ok: true, orderRef };

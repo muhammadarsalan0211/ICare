@@ -5,8 +5,8 @@ import { getProduct } from "@/lib/catalog.js";
 export const metadata = { title: "Solar system builder", description: "Estimate the solar array size for your electricity use, with every assumption shown." };
 export const dynamic = "force-dynamic";
 
-export default function Builder() {
-  const p = getProduct("pnl-550m");
+export default async function Builder() {
+  const p = await getProduct("pnl-550m");
   const panel = p && !p.quote_only && p.price != null ? { id: p.id, price: p.price } : null;
   return (
     <>

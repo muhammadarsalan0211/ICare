@@ -43,7 +43,7 @@ export default function HeroScene() {
 
       {/* rising sparks */}
       {Array.from({ length: 16 }).map((_, i) => (
-        <span key={i} className="absolute rounded-full bg-accent-300" style={{ left: `${(i * 37 + 8) % 92}%`, bottom: "6%", width: `${0.18 + (i % 3) * 0.1}rem`, height: `${0.18 + (i % 3) * 0.1}rem`, opacity: 0, animation: `rise ${8 + (i % 5) * 2}s linear ${(i * 0.9 + d0).toFixed(1)}s infinite` }} />
+        <span key={i} className="absolute rounded-full bg-accent-300" style={{ left: `${(i * 37 + 8) % 92}%`, bottom: "6%", width: `${0.18 + (i % 3) * 0.1}rem`, height: `${0.18 + (i % 3) * 0.1}rem`, opacity: 0, animation: `rise ${8 + (i % 5) * 2}s linear infinite`, animationDelay: `calc(var(--intro-delay) + ${(i * 0.9).toFixed(1)}s)` }} />
       ))}
 
       <svg viewBox="0 0 600 550" className="relative h-full w-full overflow-visible">
@@ -89,7 +89,7 @@ export default function HeroScene() {
                 </motion.g>
               );
             })}
-            <g clipPath="url(#panelsClip)"><rect x="-140" y="0" width="90" height="340" fill="url(#glint)" style={{ animation: `glint 5.5s ease-in-out ${2.4 + d0}s infinite` }} /></g>
+            <g clipPath="url(#panelsClip)"><rect x="-140" y="0" width="90" height="340" fill="url(#glint)" style={{ animation: "glint 5.5s ease-in-out infinite", animationDelay: "calc(var(--intro-delay) + 2.4s)" }} /></g>
           </g>
         </motion.g>
       </svg>

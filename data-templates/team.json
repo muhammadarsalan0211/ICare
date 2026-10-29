@@ -1,0 +1,33 @@
+{
+  "_note": "DEMO DATA: sab kuch fake hai. Taswiren dusri websites ke links hain (sirf test ke liye); launch se pehle apni licensed taswiren lagayen. Keys jo '_' se shuru hon import mein ignore hoti hain. Photos hain initials wale SVG avatars (asli logon ki taswiren nahi).",
+  "team": [
+    {
+      "name": "Ahmed Khan",
+      "role": "Solar Project Manager",
+      "bio": "Plans and runs customer projects from survey to handover.",
+      "photo": "team/ahmed-khan.svg",
+      "demo": true
+    },
+    {
+      "name": "Sara Malik",
+      "role": "Solar Design Engineer",
+      "bio": "Designs systems and reviews every quotation before it is issued.",
+      "photo": "team/sara-malik.svg",
+      "demo": true
+    },
+    {
+      "name": "Usman Ali",
+      "role": "Installation Supervisor",
+      "bio": "Leads installation crews and commissioning on site.",
+      "photo": "team/usman-ali.svg",
+      "demo": true
+    },
+    {
+      "name": "Ayesha Noor",
+      "role": "Customer Support Specialist",
+      "bio": "Helps with orders, deliveries and warranty claims.",
+      "photo": "team/ayesha-noor.svg",
+      "demo": true
+    }
+  ]
+}

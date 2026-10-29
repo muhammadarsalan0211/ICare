@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useState, useCallback } from "rea
 
 // Stores only {id, qty}. Prices are always re-read from the database on the server.
 const Ctx = createContext(null);
-const KEY = "icare_baskets_v1";
+const KEY = "icare_baskets_v2"; // v2: product ids are SKUs (strings), not numbers
 
 export function CartProvider({ children }) {
   const [state, setState] = useState({ cart: [], quote: [] });

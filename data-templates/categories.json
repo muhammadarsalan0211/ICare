@@ -1,0 +1,53 @@
+{
+  "_note": "DEMO DATA: sab kuch fake hai. Taswiren dusri websites ke links hain (sirf test ke liye); launch se pehle apni licensed taswiren lagayen. Keys jo '_' se shuru hon import mein ignore hoti hain.",
+  "categories": [
+    {
+      "slug": "solar-panels",
+      "name": "Solar Panels",
+      "blurb": "Mono and bifacial modules for homes and plants",
+      "image": "https://www.blueflagsolar.com/_next/image?dpl=dpl_13knqF5G5k6pF8zbw3L4MedpJWa1&q=75&url=%2Fassets%2Fhero-solar.webp&w=3840",
+      "sort": 1,
+      "demo": true
+    },
+    {
+      "slug": "inverters",
+      "name": "Inverters",
+      "blurb": "On-grid, hybrid and off-grid inverters",
+      "image": "https://www.anern.com/uploads/image/20260410/1.png",
+      "sort": 2,
+      "demo": true
+    },
+    {
+      "slug": "batteries",
+      "name": "Batteries",
+      "blurb": "Lithium and lead-acid energy storage",
+      "image": "https://solarstepza.co.za/cdn/shop/files/5.5KVA_5500W48VMPPT100AECCOPureSineWaveHybridInverter_PARALLEL_5.12kWhEccoLithiumBattery48V_fb8f30b2-5172-4f0d-8274-7b0f2058c2d6.png?v=1717754815",
+      "sort": 3,
+      "demo": true
+    },
+    {
+      "slug": "solar-packages",
+      "name": "Solar Packages",
+      "blurb": "Complete ready-to-quote systems",
+      "image": "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+      "sort": 4,
+      "demo": true
+    },
+    {
+      "slug": "mounting",
+      "name": "Mounting Structures",
+      "blurb": "Roof and ground mounting hardware",
+      "image": "https://media.adeo.com/mkp/6fbf7ed31e525b7c5d66849ef3c70a22/media.jpeg?fit=bounds&format=jpg&height=3000&quality=80&width=3000",
+      "sort": 5,
+      "demo": true
+    },
+    {
+      "slug": "accessories",
+      "name": "Cables & Accessories",
+      "blurb": "DC cable, connectors, protection and monitoring",
+      "image": "https://media.hornbach.nl/hb/packshot/as.122794021.jpg?dvid=8",
+      "sort": 6,
+      "demo": true
+    }
+  ]
+}

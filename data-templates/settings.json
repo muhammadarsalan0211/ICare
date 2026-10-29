@@ -1,0 +1,72 @@
+{
+  "_note": "DEMO DATA: sab kuch fake hai. Taswiren dusri websites ke links hain (sirf test ke liye); launch se pehle apni licensed taswiren lagayen. Keys jo '_' se shuru hon import mein ignore hoti hain.",
+  "company": {
+    "name": "iCare Technology",
+    "tagline": "Solar energy products, systems and quotations",
+    "email": "sales@example.com",
+    "phone": "+92 300 0000000",
+    "whatsapp": "+92 300 0000000",
+    "address": "Office 12, Demo Plaza, Main Boulevard",
+    "city": "Lahore",
+    "country": "Pakistan",
+    "business_hours": "Mon to Sat, 9:00 to 18:00",
+    "map_url": ""
+  },
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "linkedin": "",
+    "youtube": ""
+  },
+  "branding": {
+    "logo": "logo/logo.svg",
+    "favicon": ""
+  },
+  "commerce": {
+    "currency": "PKR",
+    "tax_rate": 0,
+    "shipping_flat": 2500,
+    "quote_valid_days": 14,
+    "shipping_zones": [
+      {
+        "city_or_region": "Lahore",
+        "rate": 1500,
+        "eta_days": "1 to 2"
+      },
+      {
+        "city_or_region": "Rest of Punjab",
+        "rate": 2500,
+        "eta_days": "2 to 4"
+      },
+      {
+        "city_or_region": "Rest of Pakistan",
+        "rate": 3500,
+        "eta_days": "3 to 6"
+      }
+    ]
+  },
+  "bank_transfer": {
+    "bank_name": "Demo Bank",
+    "account_title": "iCare Technology (Demo)",
+    "account_number": "0000000000000",
+    "iban": "PK00DEMO0000000000000000",
+    "branch": "Main Branch"
+  },
+  "home": {
+    "hero_title": "Power your future with dependable solar.",
+    "hero_subtitle": "Buy panels, inverters and batteries online, or build a quote for your home, business or plant.",
+    "hero_primary_cta": "Explore products",
+    "hero_secondary_cta": "Size my system",
+    "announcement": ""
+  },
+  "stats": [
+    {
+      "label": "Demo projects listed",
+      "value": 21,
+      "demo": true
+    }
+  ],
+  "about_story": "iCare Technology supplies solar panels, inverters, batteries and mounting systems, and prepares formal quotations for homes, businesses and plants.\n\nThis is demo text. Replace it with the real company story before launch.",
+  "about_mission": "To make buying solar clear: honest specifications, itemised quotations and checked prices.",
+  "demo": true
+}

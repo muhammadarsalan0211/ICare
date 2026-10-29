@@ -1,5 +1,5 @@
 import Link from "next/link";
-import ProductArt from "./ProductArt.jsx";
+import { ProductImage } from "./Img.jsx";
 import AddButtons from "./AddButtons.jsx";
 import { money } from "@/lib/format.js";
 
@@ -10,7 +10,7 @@ export default function PackageCard({ p, featured = false }) {
   return (
     <article className={`group relative flex flex-col overflow-hidden rounded-3xl border transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-lift)] ${featured ? "border-navy bg-gradient-to-br from-navy-700 to-ink text-white" : "border-line bg-white shadow-[var(--shadow-soft)]"}`}>
       <div className="relative overflow-hidden">
-        <ProductArt category={p.category_slug} className="aspect-[16/9] w-full transition-transform duration-700 group-hover:scale-[1.05]" />
+        <div className="aspect-[16/9] w-full overflow-hidden"><ProductImage product={p} fit="cover" className="transition-transform duration-700 group-hover:scale-[1.05]" /></div>
         {size && <span className="absolute left-4 top-4 rounded-full bg-navy px-3.5 py-1.5 font-display text-sm font-extrabold text-accent shadow-lg">{size}</span>}
       </div>
       <div className="flex flex-1 flex-col p-6">

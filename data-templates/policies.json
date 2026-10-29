@@ -1,0 +1,47 @@
+{
+  "_note": "DEMO DATA: sab kuch fake hai. Aap isay edit kar sakte hain. Keys jo '_' se shuru hon import mein ignore hoti hain.",
+  "policies": {
+    "shipping": {
+      "title": "Shipping policy",
+      "body": [
+        "A delivery charge based on your city or region is shown at checkout before you place the order.",
+        "Delivery times depend on the product and destination and are confirmed by our team after order verification.",
+        "Large or special-handling items may be quoted separately."
+      ]
+    },
+    "returns": {
+      "title": "Returns policy",
+      "body": [
+        "Contact us promptly if an item arrives damaged or incorrect, keeping the original packaging.",
+        "Return eligibility depends on the product and its condition. Specific terms are confirmed in your order or quotation.",
+        "Refunds are issued using the original payment method after the returned item is inspected."
+      ]
+    },
+    "warranty": {
+      "title": "Warranty",
+      "body": [
+        "Each product page lists the warranty period supplied by the manufacturer or us.",
+        "Warranty claims require the order reference and product serial number.",
+        "Warranties do not cover damage from incorrect installation, misuse or unauthorised repair."
+      ]
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "body": [
+        "We collect the details you provide (name, contact details, delivery address, project information) to process orders and quotations.",
+        "We do not sell personal data. Data is stored in our database and accessed only by authorised staff.",
+        "Contact us to request access to, correction of, or deletion of your data.",
+        "Template wording: have it reviewed against the laws that apply to your business before launch."
+      ]
+    },
+    "terms": {
+      "title": "Terms of sale",
+      "body": [
+        "Prices are in Pakistani Rupees and may change until an order is placed or a quotation is issued.",
+        "Quotations are valid only until the date stated and are subject to stock availability.",
+        "Ownership passes on full payment. Orders may be cancelled before dispatch.",
+        "Template wording: have it reviewed by a legal professional before launch."
+      ]
+    }
+  }
+}

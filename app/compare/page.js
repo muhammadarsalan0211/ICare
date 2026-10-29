@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 export default async function Compare({ searchParams }) {
   const sp = await searchParams;
   const slugs = [].concat(sp.p || []).map(String).filter(Boolean).slice(0, 4);
-  const items = slugs.map((s) => getProduct(String(s))).filter(Boolean);
-  const all = searchProducts({ pageSize: 100 }).items;
+  const items = (await Promise.all(slugs.map((s) => getProduct(String(s))))).filter(Boolean);
+  const all = (await searchProducts({ pageSize: 100, withPackages: true })).items;
   const keys = [...new Set(items.flatMap((p) => Object.keys(p.specs)))];
   const qs = (list) => `/compare?${list.map((s) => `p=${encodeURIComponent(s)}`).join("&")}`;
   return (

@@ -1,0 +1,62 @@
+{
+  "_note": "DEMO DATA: sab kuch fake hai. Taswiren dusri websites ke links hain (sirf test ke liye); launch se pehle apni licensed taswiren lagayen. Keys jo '_' se shuru hon import mein ignore hoti hain.",
+  "solutions": [
+    {
+      "slug": "residential",
+      "title": "Residential solar",
+      "intro": "Rooftop systems for homes, sized to your electricity use.",
+      "points": [
+        "Panels, inverters and batteries available to buy online",
+        "Hybrid and grid-tied options",
+        "Indicative sizing with our builder, confirmed by our team",
+        "Itemised PDF quotation before you commit"
+      ],
+      "image": "https://mediacache.homeimprovementpages.com.au/creative/articles/hip/6682/1582594091.jpg?v=1",
+      "categories": [
+        "solar-panels",
+        "inverters",
+        "batteries"
+      ],
+      "typical_size": "3 to 15 kW",
+      "demo": true
+    },
+    {
+      "slug": "commercial",
+      "title": "Commercial solar",
+      "intro": "Shops, offices, schools and clinics: reduce daytime energy cost and add backup.",
+      "points": [
+        "Three-phase inverters and larger arrays",
+        "Site survey and load review on request",
+        "Formal quotation with revisions as the scope changes",
+        "Staged delivery and installation planning"
+      ],
+      "image": "https://bi.im-g.pl/im/e4/2f/1d/z30602212AMP%2CUkladanie-paneli-slonecznych-na-dachu-domu-jednoro.jpg",
+      "categories": [
+        "solar-packages",
+        "inverters",
+        "mounting"
+      ],
+      "typical_size": "15 to 100 kW",
+      "demo": true
+    },
+    {
+      "slug": "industrial",
+      "title": "Industrial solar",
+      "intro": "Large systems are specified through a structured RFQ with our engineers.",
+      "points": [
+        "Commercial-scale inverters and mounting systems",
+        "Quotation-only pricing for bulk requirements",
+        "Written scope, assumptions and exclusions",
+        "Warranty terms stated per product"
+      ],
+      "image": "https://www.ohmsnap.com/images/generated/blog/best-solar-companies-2026.webp",
+      "categories": [
+        "inverters",
+        "mounting",
+        "solar-packages"
+      ],
+      "typical_size": "100 kW and above",
+      "demo": true
+    }
+  ]
+}

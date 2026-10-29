@@ -1,0 +1,65 @@
+{
+  "_note": "DEMO DATA: sab kuch fake hai. Aap isay edit kar sakte hain. Keys jo '_' se shuru hon import mein ignore hoti hain.",
+  "faqs": [
+    {
+      "group": "Quotations",
+      "question": "How do I get a price for a larger system?",
+      "answer": "Add items to your quote list or describe your project on the quotation form. Our team prepares an itemised quotation you can accept, decline, or ask us to revise.",
+      "demo": true
+    },
+    {
+      "group": "Quotations",
+      "question": "How long is a quotation valid?",
+      "answer": "Each quotation states its own validity date, set by default to 14 days from issue.",
+      "demo": true
+    },
+    {
+      "group": "Quotations",
+      "question": "Can I change a quotation after receiving it?",
+      "answer": "Yes. Use 'Request revision' on the quotation page and tell us what to change. We issue a new revision and keep the history.",
+      "demo": true
+    },
+    {
+      "group": "Payments",
+      "question": "Can I buy online?",
+      "answer": "Yes, for products with a listed price and stock. Pay by cash on delivery or bank transfer. Orders paid by bank transfer are held until our team verifies the payment.",
+      "demo": true
+    },
+    {
+      "group": "Payments",
+      "question": "Do you accept card payments?",
+      "answer": "Not currently. Online card payment needs a payment-gateway integration that has not been enabled on this store.",
+      "demo": true
+    },
+    {
+      "group": "Orders",
+      "question": "What happens if an item goes out of stock?",
+      "answer": "Stock is checked again when you place the order. If an item sells out first, you are told before anything is charged.",
+      "demo": true
+    },
+    {
+      "group": "Orders",
+      "question": "How is delivery charged?",
+      "answer": "A delivery charge based on your city or region is shown at checkout before you place the order.",
+      "demo": true
+    },
+    {
+      "group": "Installation",
+      "question": "How accurate is the system builder?",
+      "answer": "It is a planning estimate based on assumptions shown on the page. It does not replace a site survey or engineering design.",
+      "demo": true
+    },
+    {
+      "group": "Installation",
+      "question": "Do you install the systems you sell?",
+      "answer": "Installation scope is agreed in your quotation. Tell us in the request whether you need installation or supply only.",
+      "demo": true
+    },
+    {
+      "group": "Warranty",
+      "question": "How do I make a warranty claim?",
+      "answer": "Contact us with your order reference and the product serial number. Warranty terms are listed on each product page.",
+      "demo": true
+    }
+  ]
+}

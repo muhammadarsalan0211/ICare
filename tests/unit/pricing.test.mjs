@@ -23,9 +23,9 @@ test("totals: empty cart is zero with no shipping", () => {
   assert.equal(computeTotals([], { taxRate: 0 }).total, 0);
 });
 
-test("cleanLines merges duplicates and drops bad rows", () => {
-  const r = cleanLines([{ id: 1, qty: 2 }, { id: 1, qty: 3 }, { id: "x", qty: 1 }, { id: 2, qty: 0 }, { id: -4, qty: 1 }, { id: 3, qty: 99999 }]);
-  assert.deepEqual(r, [{ id: 1, qty: 5 }, { id: 3, qty: 10000 }]);
+test("cleanLines (ids are SKUs) merges duplicates and drops bad rows", () => {
+  const r = cleanLines([{ id: "PNL-550M", qty: 2 }, { id: "PNL-550M", qty: 3 }, { id: "bad id!", qty: 1 }, { id: "INV-5H", qty: 0 }, { id: "", qty: 1 }, { id: 7, qty: 1 }, { id: "BAT-5L", qty: 99999 }]);
+  assert.deepEqual(r, [{ id: "PNL-550M", qty: 5 }, { id: "BAT-5L", qty: 10000 }]);
   assert.deepEqual(cleanLines("nope"), []);
 });
 test("validators", () => {

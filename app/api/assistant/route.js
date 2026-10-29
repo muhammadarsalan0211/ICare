@@ -22,7 +22,7 @@ export async function POST(req) {
   const q = clean[clean.length - 1].content;
   const words = q.split(/\W+/).filter((w) => w.length > 2).slice(0, 4);
   const seen = new Map();
-  for (const w of words.length ? words : [""]) for (const p of searchProducts({ q: w, pageSize: 6 }).items) seen.set(p.id, p);
+  for (const w of words.length ? words : [""]) for (const p of (await searchProducts({ q: w, pageSize: 6 })).items) seen.set(p.id, p);
   const catalog = [...seen.values()].slice(0, 10)
     .map((p) => `- ${p.name} (SKU ${p.sku}, ${p.category_name}): ${p.quote_only ? "price by quotation" : money(p.price)}; stock ${p.quote_only ? "n/a" : p.stock}; specs ${JSON.stringify(p.specs)}; warranty ${p.warranty}`).join("\n");
 
