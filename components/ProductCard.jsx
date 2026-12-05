@@ -10,7 +10,7 @@ export default function ProductCard({ p }) {
     <article className="group card flex flex-col overflow-hidden transition-all duration-500 hover:-translate-y-1.5 hover:border-navy/20 hover:shadow-[var(--shadow-lift)]">
       <Link href={`/product/${p.slug}`} className="relative block overflow-hidden" tabIndex={-1} aria-hidden>
         <div className="aspect-[4/3] w-full overflow-hidden bg-white"><ProductImage product={p} className="transition-transform duration-700 ease-out group-hover:scale-[1.06]" /></div>
-        <span className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[0.7rem] font-bold backdrop-blur ${good ? "text-ok" : "text-danger"}`}>
+        <span className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[0.7rem] font-bold ${good ? "text-ok" : "text-danger"}`}>
           <span className={`h-1.5 w-1.5 rounded-full ${good ? "bg-ok" : "bg-danger"}`} />{stock}
         </span>
       </Link>

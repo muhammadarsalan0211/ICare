@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useBaskets } from "./CartProvider.jsx";
@@ -15,7 +16,7 @@ export function BasketLinks() {
   const c = ready ? cart.reduce((s, i) => s + i.qty, 0) : 0;
   const q = ready ? quote.reduce((s, i) => s + i.qty, 0) : 0;
   const pill = "absolute -right-1 -top-1 inline-flex min-w-[1.15rem] items-center justify-center rounded-full bg-accent px-1 text-[0.65rem] font-extrabold leading-[1.15rem] text-navy-900";
-  const btn = "relative inline-flex h-10 w-10 items-center justify-center rounded-full text-navy transition hover:bg-navy/5";
+  const btn = "relative inline-flex h-10 w-10 items-center justify-center rounded-full text-[color:var(--hdr-fg)] transition hover:bg-[var(--hdr-hover)]";
   return (
     <>
       <Link href="/quote" className={`${btn} !hidden sm:!inline-flex`} aria-label={`Quote list, ${q} items`} title="Quote list">
@@ -32,6 +33,7 @@ export function BasketLinks() {
 // and no layout change), so nothing can shift or flicker while scrolling in either direction.
 export function HeaderFrame({ children }) {
   const ref = useRef(null);
+  const over = usePathname() === "/"; // the home hero slides under a transparent header
   useEffect(() => {
     let on = false;
     const onScroll = () => {
@@ -42,7 +44,7 @@ export function HeaderFrame({ children }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
-    <header ref={ref} data-scrolled="false" className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur-xl transition-shadow duration-300 data-[scrolled=true]:shadow-[0_0.75rem_2rem_-1.25rem_rgb(10_24_48/0.45)]">
+    <header ref={ref} data-scrolled="false" data-over={over} className="hdr sticky top-0 z-50 border-b border-line bg-cream transition-[box-shadow,background-color,border-color] duration-300 data-[scrolled=true]:shadow-[0_0.75rem_2rem_-1.25rem_rgb(10_24_48/0.45)]">
       {children}
     </header>
   );
@@ -50,7 +52,7 @@ export function HeaderFrame({ children }) {
 
 // Sliding highlight that glides between nav items (shared layout animation).
 function Pill() {
-  return <motion.span layoutId="navpill" aria-hidden className="absolute inset-0 -z-10 rounded-full bg-navy/[0.07]" transition={{ type: "spring", stiffness: 420, damping: 34 }} />;
+  return <motion.span layoutId="navpill" aria-hidden className="absolute inset-0 -z-10 rounded-full bg-[var(--hdr-hover)]" transition={{ type: "spring", stiffness: 420, damping: 34 }} />;
 }
 
 export function DesktopNav({ categories, links, solutions }) {
@@ -59,7 +61,7 @@ export function DesktopNav({ categories, links, solutions }) {
   const timer = useRef(null);
   const hold = (k) => { clearTimeout(timer.current); setOpen(k); };
   const release = () => { timer.current = setTimeout(() => setOpen(null), 140); };
-  const item = "relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-navy";
+  const item = "relative whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold text-[color:var(--hdr-fg)]";
 
   return (
     <nav aria-label="Main" onMouseLeave={() => setHover(null)} className="hidden items-center gap-0.5 xl:flex" onClick={(e) => e.target.closest("a") && setOpen(null)} onKeyDown={(e) => e.key === "Escape" && setOpen(null)}>
@@ -111,13 +113,13 @@ export function MobileMenu({ categories, solutions, links }) {
   ];
   return (
     <div className="xl:hidden">
-      <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-full text-navy hover:bg-navy/5" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[color:var(--hdr-fg)] hover:bg-[var(--hdr-hover)]" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
         <Icon d={open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"} className="h-6 w-6" />
       </button>
       <AnimatePresence>
         {open && (
           <motion.nav id="mobile-nav" aria-label="Mobile" onClick={(e) => e.target.closest("a") && setOpen(false)} initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3, ease }}
-            className="absolute inset-x-0 top-full z-40 h-[calc(100dvh-4.5rem)] border-t border-line overflow-y-auto overscroll-contain bg-white">
+            className="absolute inset-x-0 top-full z-40 h-[calc(100dvh-var(--hdr-h))] border-t border-line overflow-y-auto overscroll-contain bg-white">
             <div className="container-x space-y-6 py-6">
               {groups.map(([h, items], gi) => (
                 <div key={h}>

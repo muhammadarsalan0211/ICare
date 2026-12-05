@@ -14,7 +14,7 @@ Premium, production-minded solar storefront and B2B quotation platform. **JavaSc
 - Server actions: `app/actions/{shop,quotes,auth,admin}.js`. Validation helpers: `lib/validate.js`.
 - Quotes: requested -> quoted -> accepted/rejected/revision_requested -> converted. Each issue snapshots a row in `quote_revisions`. PDF at `/quote/[ref]/pdf` (pdfkit).
 - AI assistant: `app/api/assistant/route.js`, grounded in catalogue rows; disabled message when `ANTHROPIC_API_KEY` is unset.
-- Design: fonts Sora (headings) + Manrope (body) via next/font; Lenis smooth scroll + scroll-progress bar (`components/SmoothScroll.jsx`); `motion` for reveals/counters/mega-menu (`components/Motion.jsx`, `HeaderClient.jsx`); CSS page-in transition in `app/template.js`; inner pages use `PageHeader`. Tokens/utilities in `app/globals.css` (`btn` is an `@utility`).
+- Design ("Golden Hour Engineering", see `DESIGN.md`): fonts Sora (headings) + Manrope (body) via next/font; palette = night `#060e20`, dusk, navy, amber accent, **cream** surface (`--surface`), `--accent-700` is the AA-safe "amber-ink" for small text on light. Home = full-bleed night hero (`HeroScene` + `HeroCalculator`, header transparent over it via `.hdr[data-over]`), `StatementBand`, scroll-pinned `PinnedStory`, bento, rail, `PackageLadder`, `AccordionPanels`, `ProjectsEditorial`, golden-hour CTA in `Footer`. Sizing maths shared by hero calculator and `/builder` lives in `lib/sizing.js`. Lenis smooth scroll + scroll-progress bar (`components/SmoothScroll.jsx`); `motion` for reveals/counters/mega-menu; CSS page-in transition in `app/template.js`; inner pages use `PageHeader` (dawn strip). Tokens/utilities in `app/globals.css` (`btn` is an `@utility`; big numerals use `.numeral .outline-text` with `--stroke`, a gradient fill, because text-stroke shows Sora glyph overlaps). Reduced motion is handled with the `motion-reduce:` CSS variant (not `useReducedMotion` for markup) so server and client HTML match.
 
 ## Commands
 - `npm run dev` / `npm run build` / `npm start`
@@ -38,6 +38,7 @@ Implemented: home, shop (packages excluded; they live in `/packages`), packages 
 - No images, reviews, testimonials or projects are shown because none are real. Company details in `lib/config.js`/env are placeholders. Policy pages are template wording needing legal review.
 - Rate limiting is in-memory (per process); use a shared store when scaling out. SQLite suits a single instance; migrate to Postgres for horizontal scale.
 - Reference sites were fetched, but WebFetch returned markup only (no CSS/fonts), so only layout patterns (mega menu, numbered steps, counters, category tiles, calculator) informed the design; visuals are original illustrations (no real product photography).
+- Local dev on Node 24: `better-sqlite3` crashes; run with `USE_NODE_SQLITE=1` (project pins Node 22). `next build` can fail once with "database is locked" (workers race on SQLite WAL setup in `lib/db.js`); re-running passes. Pre-existing, not fixed.
 - Not tested: Lighthouse scores, screen-reader walkthroughs, real-device browsers other than Edge.
 
 - Shipping is a flat PKR 2,500 per order (`RULES.flatShipping`); there is **no** free-delivery rule. Confirm the real rate before launch.

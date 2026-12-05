@@ -23,7 +23,7 @@ const SOLUTIONS = [
   { href: "/solutions/industrial", label: "Industrial", blurb: "Large plants quoted through a structured RFQ." },
 ];
 
-const icon = "inline-flex h-10 w-10 items-center justify-center rounded-full text-navy transition hover:bg-navy/5";
+const icon = "inline-flex h-10 w-10 items-center justify-center rounded-full text-[color:var(--hdr-fg)] transition hover:bg-[var(--hdr-hover)]";
 
 export default async function Header() {
   const user = await getUser();
@@ -31,13 +31,13 @@ export default async function Header() {
   return (
     <HeaderFrame>
       {/* Fixed-height, three-zone bar: navigation left, logo centred, actions right. */}
-      <div className="container-x grid h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center gap-3 lg:h-[5.75rem]">
+      <div className="container-x grid h-[var(--hdr-h)] grid-cols-[1fr_auto_1fr] items-center gap-3">
         <div className="flex items-center justify-start gap-1">
           <DesktopNav categories={categories} links={DESKTOP_LINKS} solutions={SOLUTIONS} />
           <MobileMenu categories={categories} solutions={SOLUTIONS} links={ALL_LINKS} />
         </div>
 
-        <Logo className="h-12 min-[400px]:h-14 lg:h-[4.5rem]" />
+        <Logo className="h-[3.5rem] min-[400px]:h-[3.9rem] lg:h-[5.8rem]" />
 
         <div className="flex items-center justify-end gap-1">
           <Link href="/shop" aria-label="Search products" title="Search" className={`${icon} hidden sm:inline-flex`}>

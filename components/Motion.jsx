@@ -47,14 +47,15 @@ export function SplitWords({ text, className = "", delay = 0 }) {
 }
 
 // Section heading whose words rise out of a mask when it scrolls into view.
-export function RevealHeading({ as = "h2", text, className = "" }) {
+export function RevealHeading({ as = "h2", text, className = "", em = "", emClass = "text-accent-700" }) {
   const H = motion[as] || motion.h2;
+  const hot = em ? em.split(" ") : [];
   return (
     <H className={className} aria-label={text} initial="hidden" whileInView="show" viewport={{ once: true, margin: "0px 0px -12% 0px" }}
       variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05 } } }}>
       {text.split(" ").map((w, i) => (
         <span key={i} aria-hidden className="inline-block overflow-hidden align-bottom">
-          <motion.span className="inline-block" variants={{ hidden: { y: "115%" }, show: { y: 0, transition: { duration: 0.8, ease } } }}>{w}&nbsp;</motion.span>
+          <motion.span className={`inline-block ${hot.includes(w) ? emClass : ""}`} variants={{ hidden: { y: "115%" }, show: { y: 0, transition: { duration: 0.8, ease } } }}>{w}&nbsp;</motion.span>
         </span>
       ))}
     </H>

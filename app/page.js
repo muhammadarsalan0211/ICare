@@ -1,16 +1,22 @@
 import Link from "next/link";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { getDb } from "@/lib/mongo.js";
 import { getProjects, getTestimonials } from "@/lib/site.js";
-import ProjectCard from "@/components/ProjectCard.jsx";
 import Testimonials from "@/components/Testimonials.jsx";
 import Img from "@/components/Img.jsx";
 import { getShopCategories, getFeatured, getPackages } from "@/lib/catalog.js";
 import ProductCard from "@/components/ProductCard.jsx";
-import PackageCard from "@/components/PackageCard.jsx";
 import ProductArt from "@/components/ProductArt.jsx";
 import HeroScene from "@/components/HeroScene.jsx";
-import { Reveal, Stagger, Item, SplitWords, RevealHeading, Counter, Parallax, Tilt, Magnetic, Spotlight, CursorGlow } from "@/components/Motion.jsx";
-import HowItWorks from "@/components/HowItWorks.jsx";
+import HeroCalculator from "@/components/HeroCalculator.jsx";
+import StatementBand from "@/components/StatementBand.jsx";
+import PinnedStory from "@/components/PinnedStory.jsx";
+import PackageLadder from "@/components/PackageLadder.jsx";
+import AccordionPanels from "@/components/AccordionPanels.jsx";
+import ProjectsEditorial from "@/components/ProjectsEditorial.jsx";
+import SectionHead from "@/components/SectionHead.jsx";
+import { Reveal, Stagger, Item, SplitWords, Parallax, Magnetic, Counter } from "@/components/Motion.jsx";
 import ProductCarousel from "@/components/ProductCarousel.jsx";
 
 export const dynamic = "force-dynamic";
@@ -27,13 +33,11 @@ const steps = [
   ["Order & delivery", "Accept, pay by bank transfer or on delivery, and track your order."],
 ];
 const perks = [
-  ["Itemised PDF quotations", "Every line, total and validity date in a branded document, with revision history.", "M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"],
-  ["Server-checked pricing", "Prices and stock are re-verified when you order, never trusted from the browser.", "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"],
-  ["Specs exactly as supplied", "Product data is shown as entered by our catalogue team, with warranty terms.", "M4 5h16M4 12h16M4 19h10"],
-  ["Pay your way", "Cash on delivery or bank transfer, with verification before dispatch.", "M3 7h18v10H3zM3 11h18M7 15h3"],
+  ["Itemised PDF quotations", "Every line, total and validity date in a branded document, with revision history."],
+  ["Server-checked pricing", "Prices and stock are re-verified when you order, never trusted from the browser."],
+  ["Specs exactly as supplied", "Product data is shown as entered by our catalogue team, with warranty terms."],
+  ["Pay your way", "Cash on delivery or bank transfer, with verification before dispatch."],
 ];
-
-const Svg = ({ d, className = "h-6 w-6" }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden><path d={d} /></svg>;
 
 export default async function Home() {
   const [cats, allPackages, featured, projects, testimonials, db] = await Promise.all([
@@ -42,165 +46,140 @@ export default async function Home() {
   const packages = allPackages.slice(0, 3);
   const [productCount, brandCount] = await Promise.all([db.collection("products").countDocuments({ active: { $ne: false } }), db.collection("brands").countDocuments()]);
   const counts = { products: productCount, brands: brandCount, categories: cats.length };
-  const marquee = ["Solar panels", "Hybrid inverters", "Lithium batteries", "Mounting systems", "Complete packages", "Formal quotations", "Bulk pricing", "System sizing"];
 
   return (
-    <>
-      {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-ink text-white">
-        <CursorGlow />
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(70rem_40rem_at_80%_-10%,#1b3a6b,transparent),radial-gradient(50rem_30rem_at_-10%_110%,rgb(245_167_18/0.22),transparent)]" />
-        <div className="grid-lines absolute inset-0 -z-10" />
-        <div className="absolute -left-24 top-20 -z-10 h-72 w-72 rounded-full bg-accent/20 blur-3xl" style={{ animation: "drift 14s ease-in-out infinite" }} />
-        <div className="container-x grid items-center gap-12 pb-20 pt-12 lg:grid-cols-[1.1fr_1fr] lg:pb-28 lg:pt-14">
+    <div data-flush>
+      {/* 1. HERO "First light": full-bleed night-to-dawn scene; the header floats over it */}
+      <section className="relative isolate -mt-[var(--hdr-h)] flex min-h-[48rem] flex-col text-white lg:min-h-[max(100svh,50rem)]">
+        <HeroScene photo={existsSync(join(process.cwd(), "public/images/hero/hero.jpg")) ? "/images/hero/hero.jpg" : null} />
+        <div aria-hidden className="pointer-events-none absolute right-7 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-4 text-white/50 xl:flex"><span className="h-20 w-px bg-gradient-to-b from-transparent to-white/45" /><span className="text-[0.68rem] font-semibold uppercase tracking-[0.36em] [writing-mode:vertical-rl]">Panels · Inverters · Batteries · Quotations</span><span className="h-20 w-px bg-gradient-to-t from-transparent to-white/45" /></div>
+        <div className="container-x flex flex-1 flex-col justify-between gap-12 pb-14 pt-[calc(var(--hdr-h)+1.5rem)] lg:gap-8 lg:pb-20 lg:pt-[calc(var(--hdr-h)+1.5rem)]">
           <div>
             <Reveal y={14} intro><span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-white/90"><span className="relative flex h-2 w-2"><span className="absolute inset-0 rounded-full bg-accent" style={{ animation: "pulse-ring 2s ease-out infinite" }} /><span className="relative h-2 w-2 rounded-full bg-accent" /></span>Solar equipment & quotations for Pakistan</span></Reveal>
-            <h1 className="mt-6 text-balance font-display text-[clamp(2.4rem,1.3rem+3.4vw,4.4rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
-              <SplitWords text="Power your future with" delay={0.1} />
-              <span className="gradient-flow bg-clip-text text-transparent"><SplitWords text="dependable solar." delay={0.45} /></span>
+            <h1 className="h-hero mt-6">
+              <span className="block"><SplitWords text="Power your future" delay={0.1} /></span>
+              <span className="block"><SplitWords text="with dependable" delay={0.3} /></span>
+              <span className="block bg-gradient-to-r from-[#f8cf7a] via-accent to-[#e8a010] bg-clip-text text-transparent drop-shadow-[0_0_2.5rem_rgb(245,167,18,0.4)]"><SplitWords text="solar." delay={0.55} /></span>
             </h1>
-            <Reveal delay={0.7} intro><p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">Buy panels, inverters and batteries online, or build a quote for your home, business or plant. Clear specifications, transparent pricing and formal quotations.</p></Reveal>
-            <Reveal delay={0.85} intro className="mt-9 flex flex-wrap gap-3">
-              <Magnetic><Link href="/shop" className="btn-accent !px-8 !py-3.5">Explore products <span aria-hidden>→</span></Link></Magnetic>
-              <Magnetic><Link href="/builder" className="btn-ghost-light !px-8 !py-3.5">Size my system</Link></Magnetic>
-            </Reveal>
-            <Reveal delay={1} intro className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-white/10 pt-6">
-              {[[counts.products, "Products"], [counts.categories, "Categories"], [counts.brands, "Brands"]].map(([n, l]) => (
-                <div key={l}><p className="font-display text-3xl font-extrabold text-white"><Counter to={n} /></p><p className="text-xs uppercase tracking-widest text-white/55">{l}</p></div>
-              ))}
+            <Reveal delay={0.8} intro><p className="mt-6 max-w-md text-lg leading-relaxed text-white/80">Panels, inverters and batteries with clear specifications, transparent pricing and formal quotations.</p></Reveal>
+            <Reveal delay={0.95} intro className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <Magnetic><Link href="/shop" className="btn-ghost-light !px-7 !py-3">Explore products <span aria-hidden>→</span></Link></Magnetic>
+              <ul className="flex flex-wrap items-center gap-x-6 gap-y-1 pl-2 text-xs text-white/70">
+                {[[counts.products, "Products"], [counts.categories, "Categories"], [counts.brands, "Brands"]].map(([n, l]) => (
+                  <li key={l} className="flex items-baseline gap-2"><span className="font-display text-xl font-extrabold text-white"><Counter to={n} /></span><span className="uppercase tracking-[0.14em]">{l}</span></li>
+                ))}
+              </ul>
             </Reveal>
           </div>
-          <HeroScene />
+          <HeroCalculator />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent" />
-        <a href="#catalogue" aria-label="Scroll to the catalogue" className="cue absolute bottom-4 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1 text-navy/60 sm:flex"><span className="text-[0.65rem] font-bold uppercase tracking-[0.2em]">Scroll</span><svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 8l5 5 5-5" /></svg></a>
       </section>
 
-      {/* MARQUEE: two rows, opposite directions */}
-      <div className="marquee overflow-hidden border-b border-line bg-white py-4" aria-hidden>
-        <div className="marquee-track flex gap-12">
-          {[...marquee, ...marquee].map((t, i) => (
-            <span key={i} className="flex items-center gap-12 font-display text-lg font-bold text-navy/70">{t}<span className="text-accent">✦</span></span>
-          ))}
-        </div>
-        <div className="marquee-track-rev mt-3 flex gap-12">
-          {[...marquee].reverse().concat([...marquee].reverse()).map((t, i) => (
-            <span key={i} className="flex items-center gap-12 font-display text-lg font-bold text-transparent [-webkit-text-stroke:1px_rgb(17_40_76/0.35)]">{t}<span className="text-navy/25">✦</span></span>
-          ))}
-        </div>
-      </div>
+      {/* 2. STATEMENT (cream): the dawn sheet rising over the hero */}
+      <StatementBand text="Every watt specified, priced and documented." hot={["watt"]} />
 
-      {/* CATEGORIES BENTO */}
-      <section className="container-x pt-24">
-        <Reveal><p className="eyebrow">Catalogue</p><div className="flex flex-wrap items-end justify-between gap-4"><RevealHeading text="Everything for a complete solar system" className="h-section max-w-xl" /><Link href="/shop" className="link-u font-semibold text-navy">Browse all products →</Link></div></Reveal>
-        <Stagger className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-6 lg:grid-rows-2">
-          {cats.map((c, i) => (
-            <Item key={c.slug} className={i === 0 ? "col-span-2 row-span-2 lg:col-span-2" : i === 1 ? "col-span-2 lg:col-span-2" : i < 4 ? "lg:col-span-1" : "col-span-2 lg:col-span-4"}>
-              <Link href={`/shop?category=${c.slug}`} className="group relative flex h-full min-h-[11rem] flex-col justify-end overflow-hidden rounded-2xl border border-line bg-surface p-5 transition-all duration-500 hover:-translate-y-1 hover:border-navy/30 hover:shadow-[var(--shadow-lift)]">
-                <Img src={c.image} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" fallback={<ProductArt category={c.slug} className="absolute inset-0 h-full w-full object-cover opacity-90" />} />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-900/85 via-navy-900/20 to-transparent" />
-                <div className="relative text-white"><h3 className="font-display text-lg font-bold">{c.name}</h3><p className="line-clamp-2 text-xs text-white/75 opacity-0 transition-opacity duration-300 group-hover:opacity-100">{c.blurb}</p></div>
-              </Link>
-            </Item>
-          ))}
-        </Stagger>
-      </section>
+      {/* 3. PINNED STORY (night) */}
+      <PinnedStory steps={steps} />
 
-      {/* FEATURED */}
-      <section className="container-x pt-24">
-        <Reveal><p className="eyebrow">Featured</p><div className="flex flex-wrap items-end justify-between gap-4"><RevealHeading text="Popular right now" className="h-section" /><Link href="/shop" className="link-u font-semibold text-navy">View all →</Link></div></Reveal>
-        <div className="mt-10"><ProductCarousel>{featured.map((p) => <ProductCard key={p.id} p={p} />)}</ProductCarousel></div>
-      </section>
-
-      {/* PACKAGES (separate from the shop catalogue) */}
-      <section className="container-x pt-24">
-        <Reveal><p className="eyebrow">Solar packages</p><div className="flex flex-wrap items-end justify-between gap-4"><RevealHeading text="Complete systems, specified together" className="h-section max-w-xl" /><Link href="/packages" className="link-u font-semibold text-navy">See all packages →</Link></div></Reveal>
-        <Stagger className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {packages.map((p, i) => <Item key={p.id}><PackageCard p={p} featured={i === 0} /></Item>)}
-        </Stagger>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section className="relative mt-24 overflow-hidden bg-surface py-24">
+      {/* 4. CATALOGUE BENTO (dawn) */}
+      <section className="bg-cream py-24 lg:py-32">
         <div className="container-x">
-          <Reveal className="max-w-2xl"><p className="eyebrow">How it works</p><RevealHeading text="From first look to delivered, in four clear steps" className="h-section" /></Reveal>
-          <HowItWorks steps={steps} />
+          <SectionHead eyebrow="Catalogue" title="Everything for a complete solar system" em="complete" href="/shop" link="Browse all products" />
+          <Stagger className="mt-12 grid grid-cols-2 gap-4 lg:auto-rows-[15rem] lg:grid-cols-6">
+            {cats.map((c, i) => (
+              <Item key={c.slug} className={i === 0 ? "col-span-2 row-span-2 min-h-[22rem] lg:col-span-2 lg:min-h-0" : i === 1 ? "col-span-2 min-h-[12rem] lg:col-span-2 lg:min-h-0" : i < 4 ? "min-h-[12rem] lg:col-span-1 lg:min-h-0" : "col-span-2 min-h-[12rem] lg:col-span-4 lg:min-h-0"}>
+                <Link href={`/shop?category=${c.slug}`} className="group relative flex h-full flex-col justify-end overflow-hidden rounded-[1.5rem] bg-night p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
+                  <Img src={c.image} alt="" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] group-hover:scale-110" fallback={<ProductArt category={c.slug} className="absolute inset-0 h-full w-full object-cover opacity-90" />} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/25 to-transparent" />
+                  <span className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white transition-all duration-500 group-hover:bg-accent group-hover:text-night" aria-hidden>↗</span>
+                  <div className="relative text-white">
+                    <h3 className={`font-display font-bold tracking-tight ${i === 0 ? "text-3xl" : "text-xl"}`}>{c.name}</h3>
+                    <p className={`mt-1 line-clamp-2 max-w-sm text-sm text-white/80 transition-opacity duration-300 ${i === 0 ? "" : "lg:opacity-0 lg:group-hover:opacity-100"}`}>{c.blurb}</p>
+                  </div>
+                </Link>
+              </Item>
+            ))}
+          </Stagger>
         </div>
       </section>
 
-      {/* SOLUTIONS */}
-      <section className="container-x pt-24">
-        <Reveal className="max-w-2xl"><p className="eyebrow">Solutions</p><RevealHeading text="Built around how you use energy" className="h-section" /></Reveal>
-        <Stagger className="mt-10 grid gap-5 md:grid-cols-3">
-          {solutions.map(([t, h, d, icon]) => (
+      {/* 5. FEATURED RAIL (white) */}
+      <section className="container-x py-24 lg:py-32">
+        <SectionHead eyebrow="Featured" title="Popular right now" em="Popular" href="/shop" link="View all" />
+        <div className="mt-12"><ProductCarousel>{featured.map((p) => <ProductCard key={p.id} p={p} />)}</ProductCarousel></div>
+      </section>
+
+      {/* 6. PACKAGES LADDER (night) */}
+      <section className="relative overflow-hidden bg-night py-24 text-white lg:py-32">
+        <div className="absolute inset-0 bg-[radial-gradient(50rem_26rem_at_90%_0%,rgb(245_167_18/0.14),transparent_70%),radial-gradient(40rem_26rem_at_0%_100%,rgb(27_58_107/0.55),transparent_70%)]" aria-hidden />
+        <div className="container-x relative">
+          <SectionHead dark eyebrow="Solar packages" title="Complete systems, specified together" em="specified" href="/packages" link="See all packages" />
+          <PackageLadder packages={packages} />
+        </div>
+      </section>
+
+      {/* 7. SOLUTIONS (asymmetric accordion) */}
+      <section className="container-x py-24 lg:py-32">
+        <SectionHead eyebrow="Solutions" title="Built around how you use energy" em="energy" className="max-w-3xl" />
+        <AccordionPanels items={solutions} />
+      </section>
+
+      {/* 8. PROJECTS (editorial, cream) */}
+      {projects.length > 0 && (
+        <section className="bg-cream py-24 lg:py-32">
+          <div className="container-x">
+            <SectionHead eyebrow="Projects" title="Recent installations" em="installations" href="/projects" link="All projects" />
+            <ProjectsEditorial projects={projects} />
+          </div>
+        </section>
+      )}
+
+      {/* 9. BUILDER (dusk): the home calculator continues here in full */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-navy via-navy-700 to-night py-24 text-white lg:py-32">
+        <div className="grid-lines absolute inset-0 opacity-60" aria-hidden />
+        <div className="container-x relative grid items-center gap-14 lg:grid-cols-2">
+          <Reveal x={-30} y={0}>
+            <SectionHead dark eyebrow="System builder" title="Not sure what size you need?" em="size" />
+            <p className="mt-5 max-w-lg text-lg text-mist">Enter your monthly bill and see an indicative array size, panel count and roof area. Every assumption is visible and editable. It is an estimate; our team confirms each quote.</p>
+            <Magnetic className="mt-8"><Link href="/builder" className="btn-accent !px-8 !py-3.5">Try the builder <span aria-hidden>→</span></Link></Magnetic>
+          </Reveal>
+          <Reveal x={30} y={0}>
+            <Parallax speed={18}>
+              <div className="rounded-3xl border border-white/15 bg-night/70 p-6" aria-hidden>
+                <div className="flex items-center justify-between text-sm"><span className="font-semibold text-white">Indicative result</span><span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-mist">Illustration</span></div>
+                <div className="mt-6 flex h-36 items-end gap-3">
+                  {[40, 62, 50, 78, 90, 70, 100].map((h, i) => <div key={i} className="flex-1 origin-bottom rounded-t-lg bg-gradient-to-t from-accent-700 via-accent to-accent-300" style={{ height: `${h}%`, animation: `grow-y 1s ${0.1 * i}s var(--ease-out) both` }} />)}
+                </div>
+                <div className="mt-5 grid grid-cols-3 gap-3 text-center">{[["kW", "Array size"], ["#", "Panels"], ["m²", "Roof area"]].map(([a, b]) => <div key={b} className="rounded-xl bg-white/[0.07] p-3"><p className="font-display text-lg font-bold text-accent">{a}</p><p className="text-xs text-mist">{b}</p></div>)}</div>
+              </div>
+            </Parallax>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 10. WHY + TESTIMONIALS */}
+      <section className="container-x py-24 lg:py-32">
+        <SectionHead eyebrow="Why buy here" title="Clear, checked and documented" em="checked" className="max-w-3xl" />
+        <Stagger className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {perks.map(([t, d], i) => (
             <Item key={t}>
-              <Tilt className="h-full"><Spotlight className="h-full rounded-3xl">
-                <Link href={h} className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-navy-700 to-ink p-8 text-white shadow-[var(--shadow-soft)]">
-                  <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/20 blur-2xl transition-all duration-500 group-hover:scale-150" />
-                  <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-accent"><Svg d={icon} /></span>
-                  <h3 className="relative mt-8 font-display text-2xl font-bold">{t}</h3>
-                  <p className="relative mt-2 flex-1 text-white/70">{d}</p>
-                  <span className="relative mt-8 inline-flex items-center gap-2 font-semibold text-accent">Explore <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-2">→</span></span>
-                </Link>
-              </Spotlight></Tilt>
+              <div className="group border-t border-navy/15 pt-6">
+                <span className="numeral outline-text block !text-[4.5rem] [--stroke:var(--brand-navy)] opacity-60 transition-all duration-500 group-hover:[--stroke:var(--accent)] group-hover:opacity-100" aria-hidden>0{i + 1}</span>
+                <h3 className="mt-5 font-display text-xl font-bold text-navy">{t}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{d}</p>
+              </div>
             </Item>
           ))}
         </Stagger>
       </section>
-
-      {/* PROJECTS */}
-      {projects.length > 0 && (
-        <section className="container-x pt-24">
-          <Reveal><p className="eyebrow">Projects</p><div className="flex flex-wrap items-end justify-between gap-4"><RevealHeading text="Recent installations" className="h-section" /><Link href="/projects" className="link-u font-semibold text-navy">All projects →</Link></div></Reveal>
-          <Stagger className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p) => <Item key={p.id}><ProjectCard p={p} /></Item>)}
-          </Stagger>
-        </section>
-      )}
-
-      {/* BUILDER TEASER */}
-      <section className="container-x pt-24">
-        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-surface to-white p-8 ring-1 ring-line sm:p-12 lg:p-16">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <Reveal x={-30} y={0}>
-              <p className="eyebrow">System builder</p><RevealHeading text="Not sure what size you need?" className="h-section" />
-              <p className="mt-4 max-w-lg text-muted">Enter your monthly bill and see an indicative array size, panel count and roof area. Every assumption is visible and editable. It is an estimate; our team confirms each quote.</p>
-              <Link href="/builder" className="btn-primary mt-8 !px-8">Try the builder →</Link>
-            </Reveal>
-            <Reveal x={30} y={0}>
-              <Parallax speed={20}>
-                <div className="card p-6" aria-hidden>
-                  <div className="flex items-center justify-between text-sm"><span className="font-semibold text-navy">Indicative result</span><span className="badge">Illustration</span></div>
-                  <div className="mt-6 flex h-36 items-end gap-3">
-                    {[40, 62, 50, 78, 90, 70, 100].map((h, i) => <div key={i} className="flex-1 origin-bottom rounded-t-lg bg-gradient-to-t from-navy to-navy-700" style={{ height: `${h}%`, animation: `grow-y 1s ${0.1 * i}s var(--ease-out) both` }} />)}
-                  </div>
-                  <div className="mt-5 grid grid-cols-3 gap-3 text-center">{[["kW", "Array size"], ["#", "Panels"], ["m²", "Roof area"]].map(([a, b]) => <div key={b} className="rounded-xl bg-surface p-3"><p className="font-display text-lg font-bold text-navy">{a}</p><p className="text-xs text-muted">{b}</p></div>)}</div>
-                </div>
-              </Parallax>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* WHY */}
-      <section className="container-x pt-24">
-        <Reveal className="max-w-2xl"><p className="eyebrow">Why buy here</p><RevealHeading text="Clear, checked and documented" className="h-section" /></Reveal>
-        <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {perks.map(([t, d, icon]) => (
-            <Item key={t}><Spotlight className="card group h-full p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy/5 text-navy transition-colors duration-300 group-hover:bg-navy group-hover:text-accent"><Svg d={icon} /></span>
-              <h3 className="mt-5 font-display text-lg font-bold text-navy">{t}</h3><p className="mt-2 text-sm leading-relaxed text-muted">{d}</p>
-            </Spotlight></Item>
-          ))}
-        </Stagger>
-      </section>
-      {/* TESTIMONIALS (demo content until real quotes are added) */}
       {testimonials.length > 0 && (
-        <section className="container-x pt-24">
-          <Reveal className="max-w-2xl"><p className="eyebrow">Customers</p><RevealHeading text="What people say about working with us" className="h-section" /></Reveal>
-          <Reveal className="mt-10"><Testimonials items={testimonials} /></Reveal>
+        <section className="bg-cream py-24 lg:py-32">
+          <div className="container-x">
+            <SectionHead eyebrow="Customers" title="What people say about working with us" em="people" className="max-w-3xl" />
+            <Reveal className="mt-12"><Testimonials items={testimonials} /></Reveal>
+          </div>
         </section>
       )}
-    </>
+    </div>
   );
 }

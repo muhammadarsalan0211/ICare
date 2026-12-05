@@ -4,22 +4,18 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useBaskets } from "./CartProvider.jsx";
 import { money } from "@/lib/format.js";
+import { estimate, DEFAULT_ASSUMPTIONS } from "@/lib/sizing.js";
 
 const num = (v, d) => (Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : d);
 
-export default function BuilderClient({ panel }) {
+export default function BuilderClient({ panel, initialBill }) {
   const { add } = useBaskets();
   const router = useRouter();
-  const [a, setA] = useState({ bill: 40000, tariff: 50, sun: 5, pr: 75, panelW: 550, area: 2.6, backup: 0 });
+  const [a, setA] = useState({ ...DEFAULT_ASSUMPTIONS, bill: initialBill || DEFAULT_ASSUMPTIONS.bill, backup: 0 });
   const set = (k) => (e) => setA({ ...a, [k]: e.target.value });
 
-  // Transparent estimate: monthly kWh -> daily kWh -> kW needed at (peak sun hours x performance ratio).
-  const monthlyKwh = num(a.bill, 0) / num(a.tariff, 50);
-  const dailyKwh = monthlyKwh / 30;
-  const kw = dailyKwh / (num(a.sun, 5) * (num(a.pr, 75) / 100));
-  const panels = Math.max(1, Math.ceil((kw * 1000) / num(a.panelW, 550)));
-  const actualKw = (panels * num(a.panelW, 550)) / 1000;
-  const roof = Math.ceil(panels * num(a.area, 2.6));
+  // Transparent estimate (see lib/sizing.js, shared with the home-page calculator).
+  const { monthlyKwh, panels, actualKw, roof } = estimate(a);
   const battery = num(a.backup, 0) > 0 ? num(a.backup, 0) : 0; // kWh the customer wants to back up
 
   const fields = [
