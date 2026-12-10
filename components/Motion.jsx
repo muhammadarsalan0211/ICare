@@ -4,9 +4,9 @@ import { motion, useInView, useMotionValue, useSpring, useScroll, useTransform }
 
 const ease = [0.22, 1, 0.36, 1];
 
-// First-visit intro overlay lasts ~1.7s; hero animations wait for it (see components/Intro.jsx + layout script).
+// First-visit loader lasts ~3.7s; hero animations wait for it (see components/Intro.jsx + layout script).
 export function introDelay() {
-  return typeof document !== "undefined" && document.documentElement.dataset.intro !== "skip" ? 1.7 : 0;
+  return typeof document !== "undefined" && document.documentElement.dataset.intro !== "skip" ? 3.5 : 0;
 }
 
 // Fade/slide in when scrolled into view (once). `intro` delays it until the first-visit intro has finished.

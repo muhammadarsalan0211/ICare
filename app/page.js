@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import { getDb } from "@/lib/mongo.js";
 import { getProjects, getTestimonials } from "@/lib/site.js";
 import Testimonials from "@/components/Testimonials.jsx";
@@ -8,7 +6,6 @@ import Img from "@/components/Img.jsx";
 import { getShopCategories, getFeatured, getPackages } from "@/lib/catalog.js";
 import ProductCard from "@/components/ProductCard.jsx";
 import ProductArt from "@/components/ProductArt.jsx";
-import HeroScene from "@/components/HeroScene.jsx";
 import HeroCalculator from "@/components/HeroCalculator.jsx";
 import StatementBand from "@/components/StatementBand.jsx";
 import PinnedStory from "@/components/PinnedStory.jsx";
@@ -51,20 +48,21 @@ export default async function Home() {
     <div data-flush>
       {/* 1. HERO "First light": full-bleed night-to-dawn scene; the header floats over it */}
       <section className="relative isolate -mt-[var(--hdr-h)] flex min-h-[48rem] flex-col text-white lg:min-h-[max(100svh,50rem)]">
-        <HeroScene photo={existsSync(join(process.cwd(), "public/images/hero/hero.jpg")) ? "/images/hero/hero.jpg" : null} />
+        {/* the scene itself is the fixed site background (components/SiteBackdrop.jsx); this only darkens it behind the words */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_62%_50%_at_50%_34%,rgb(4_9_24/0.62),transparent_74%),linear-gradient(0deg,rgb(4_9_24/0.72),transparent_36%),linear-gradient(180deg,rgb(4_9_24/0.5),transparent_22%)]" />
         <div aria-hidden className="pointer-events-none absolute right-7 top-1/2 hidden -translate-y-1/2 flex-col items-center gap-4 text-white/50 xl:flex"><span className="h-20 w-px bg-gradient-to-b from-transparent to-white/45" /><span className="text-[0.68rem] font-semibold uppercase tracking-[0.36em] [writing-mode:vertical-rl]">Panels · Inverters · Batteries · Quotations</span><span className="h-20 w-px bg-gradient-to-t from-transparent to-white/45" /></div>
         <div className="container-x flex flex-1 flex-col justify-between gap-12 pb-14 pt-[calc(var(--hdr-h)+1.5rem)] lg:gap-8 lg:pb-20 lg:pt-[calc(var(--hdr-h)+1.5rem)]">
-          <div>
+          <div className="mx-auto flex w-full max-w-5xl flex-col items-center text-center">
             <Reveal y={14} intro><span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-white/90"><span className="relative flex h-2 w-2"><span className="absolute inset-0 rounded-full bg-accent" style={{ animation: "pulse-ring 2s ease-out infinite" }} /><span className="relative h-2 w-2 rounded-full bg-accent" /></span>Solar equipment & quotations for Pakistan</span></Reveal>
             <h1 className="h-hero mt-6">
               <span className="block"><SplitWords text="Power your future" delay={0.1} /></span>
               <span className="block"><SplitWords text="with dependable" delay={0.3} /></span>
               <span className="block bg-gradient-to-r from-[#f8cf7a] via-accent to-[#e8a010] bg-clip-text text-transparent drop-shadow-[0_0_2.5rem_rgb(245,167,18,0.4)]"><SplitWords text="solar." delay={0.55} /></span>
             </h1>
-            <Reveal delay={0.8} intro><p className="mt-6 max-w-md text-lg leading-relaxed text-white/80">Panels, inverters and batteries with clear specifications, transparent pricing and formal quotations.</p></Reveal>
-            <Reveal delay={0.95} intro className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Reveal delay={0.8} intro><p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/85">Panels, inverters and batteries with clear specifications, transparent pricing and formal quotations.</p></Reveal>
+            <Reveal delay={0.95} intro className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
               <Magnetic><Link href="/shop" className="btn-ghost-light !px-7 !py-3">Explore products <span aria-hidden>→</span></Link></Magnetic>
-              <ul className="flex flex-wrap items-center gap-x-6 gap-y-1 pl-2 text-xs text-white/70">
+              <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 pl-2 text-xs text-white/75">
                 {[[counts.products, "Products"], [counts.categories, "Categories"], [counts.brands, "Brands"]].map(([n, l]) => (
                   <li key={l} className="flex items-baseline gap-2"><span className="font-display text-xl font-extrabold text-white"><Counter to={n} /></span><span className="uppercase tracking-[0.14em]">{l}</span></li>
                 ))}
@@ -82,7 +80,7 @@ export default async function Home() {
       <PinnedStory steps={steps} />
 
       {/* 4. CATALOGUE BENTO (dawn) */}
-      <section className="bg-cream py-24 lg:py-32">
+      <section className="bg-cream/[0.9] py-24 lg:py-32">
         <div className="container-x">
           <SectionHead eyebrow="Catalogue" title="Everything for a complete solar system" em="complete" href="/shop" link="Browse all products" />
           <Stagger className="mt-12 grid grid-cols-2 gap-4 lg:auto-rows-[15rem] lg:grid-cols-6">
@@ -104,13 +102,13 @@ export default async function Home() {
       </section>
 
       {/* 5. FEATURED RAIL (white) */}
-      <section className="container-x py-24 lg:py-32">
+      <section className="bg-white/[0.9]"><div className="container-x py-24 lg:py-32">
         <SectionHead eyebrow="Featured" title="Popular right now" em="Popular" href="/shop" link="View all" />
         <div className="mt-12"><ProductCarousel>{featured.map((p) => <ProductCard key={p.id} p={p} />)}</ProductCarousel></div>
-      </section>
+      </div></section>
 
       {/* 6. PACKAGES LADDER (night) */}
-      <section className="relative overflow-hidden bg-night py-24 text-white lg:py-32">
+      <section className="relative overflow-hidden bg-night/[0.74] py-24 text-white lg:py-32">
         <div className="absolute inset-0 bg-[radial-gradient(50rem_26rem_at_90%_0%,rgb(245_167_18/0.14),transparent_70%),radial-gradient(40rem_26rem_at_0%_100%,rgb(27_58_107/0.55),transparent_70%)]" aria-hidden />
         <div className="container-x relative">
           <SectionHead dark eyebrow="Solar packages" title="Complete systems, specified together" em="specified" href="/packages" link="See all packages" />
@@ -119,14 +117,14 @@ export default async function Home() {
       </section>
 
       {/* 7. SOLUTIONS (asymmetric accordion) */}
-      <section className="container-x py-24 lg:py-32">
+      <section className="bg-white/[0.9]"><div className="container-x py-24 lg:py-32">
         <SectionHead eyebrow="Solutions" title="Built around how you use energy" em="energy" className="max-w-3xl" />
         <AccordionPanels items={solutions} />
-      </section>
+      </div></section>
 
       {/* 8. PROJECTS (editorial, cream) */}
       {projects.length > 0 && (
-        <section className="bg-cream py-24 lg:py-32">
+        <section className="bg-cream/[0.9] py-24 lg:py-32">
           <div className="container-x">
             <SectionHead eyebrow="Projects" title="Recent installations" em="installations" href="/projects" link="All projects" />
             <ProjectsEditorial projects={projects} />
@@ -135,7 +133,7 @@ export default async function Home() {
       )}
 
       {/* 9. BUILDER (dusk): the home calculator continues here in full */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-navy via-navy-700 to-night py-24 text-white lg:py-32">
+      <section className="relative overflow-hidden bg-gradient-to-br from-navy/[0.82] via-navy-700/[0.78] to-night/[0.82] py-24 text-white lg:py-32">
         <div className="grid-lines absolute inset-0 opacity-60" aria-hidden />
         <div className="container-x relative grid items-center gap-14 lg:grid-cols-2">
           <Reveal x={-30} y={0}>
@@ -158,7 +156,7 @@ export default async function Home() {
       </section>
 
       {/* 10. WHY + TESTIMONIALS */}
-      <section className="container-x py-24 lg:py-32">
+      <section className="bg-white/[0.9]"><div className="container-x py-24 lg:py-32">
         <SectionHead eyebrow="Why buy here" title="Clear, checked and documented" em="checked" className="max-w-3xl" />
         <Stagger className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {perks.map(([t, d], i) => (
@@ -171,9 +169,9 @@ export default async function Home() {
             </Item>
           ))}
         </Stagger>
-      </section>
+      </div></section>
       {testimonials.length > 0 && (
-        <section className="bg-cream py-24 lg:py-32">
+        <section className="bg-cream/[0.9] py-24 lg:py-32">
           <div className="container-x">
             <SectionHead eyebrow="Customers" title="What people say about working with us" em="people" className="max-w-3xl" />
             <Reveal className="mt-12"><Testimonials items={testimonials} /></Reveal>

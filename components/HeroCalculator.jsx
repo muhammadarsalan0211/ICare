@@ -21,7 +21,7 @@ const f1 = (v) => v.toFixed(1), f0 = (v) => String(Math.round(v)), froof = (v) =
 
 // "Instrument bar" at the bottom edge of the hero: a live, indicative system-size estimate from the monthly bill.
 // Uses lib/sizing.js (same maths and visible assumptions as /builder) and deep-links the bill into the builder.
-// Moving the slider also drives --hero-load, which brightens the sun halo and reflection in HeroScene.
+// Moving the slider also drives --hero-load, which brightens the sun glow in components/SiteBackdrop.jsx.
 export default function HeroCalculator() {
   const [bill, setBill] = useState(DEFAULT_ASSUMPTIONS.bill);
   const r = estimate({ bill });

@@ -104,7 +104,7 @@ Inner pages: `PageHeader` becomes a slimmer "dawn strip" with a large outlined s
 Original, code-drawn, no stock photos:
 
 - Layered **SVG + CSS (+ optional canvas for particles)**: sky gradient that shifts from night to dawn with scroll, a low sun/horizon glow, perspective panel array receding to the horizon (CSS 3D transform), light rays, rising sparks.
-- Cursor parallax (reuse `HeroScene` springs) and a scroll-driven light sweep across the panels.
+- Cursor parallax (see `SiteBackdrop`) and a scroll-driven light sweep across the panels.
 - Respect `prefers-reduced-motion`: static dawn frame, no parallax or pinned scroll-jacking.
 - Performance: no WebGL in v1; the scene is vector, under about 30 KB, lazy where below the fold; LCP is the headline text.
 - Real photography slots: the hero supports an optional licensed photo/video background (`/images/hero.*`) that replaces the vector horizon without layout change. **Needs from you:** licensed installation photos or a short drone clip.

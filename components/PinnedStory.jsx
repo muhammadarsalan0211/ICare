@@ -67,7 +67,7 @@ export default function PinnedStory({ steps }) {
   );
 
   const still = (
-      <section className="hidden bg-night py-24 text-white motion-reduce:block">
+      <section className="hidden bg-night/[0.74] py-24 text-white motion-reduce:block">
         <div className="container-x">{heading}
           <ol className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
             {steps.map(([t, d], i) => <li key={t} className="border-t border-white/15 pt-6"><span className="numeral outline-text block [--stroke:var(--accent)]">0{i + 1}</span><h3 className="mt-4 font-display text-xl font-bold">{t}</h3><p className="mt-2 text-mist">{d}</p></li>)}
@@ -79,7 +79,7 @@ export default function PinnedStory({ steps }) {
   return (
     <>
     {still}
-    <section ref={ref} className="relative h-[380svh] bg-night text-white motion-reduce:hidden" aria-label="How it works">
+    <section ref={ref} className="relative h-[380svh] bg-night/[0.6] text-white motion-reduce:hidden" aria-label="How it works">
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden pt-[var(--hdr-h)]">
         <div className="absolute inset-0 bg-[radial-gradient(55rem_32rem_at_70%_30%,rgb(245_167_18/0.14),transparent_70%),radial-gradient(40rem_28rem_at_0%_100%,rgb(27_58_107/0.5),transparent_70%)]" aria-hidden />
         <div className="grid-lines absolute inset-0 opacity-50" aria-hidden />
